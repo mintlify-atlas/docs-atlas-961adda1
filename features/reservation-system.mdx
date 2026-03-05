@@ -1,0 +1,270 @@
+---
+title: 'Reservation System'
+description: 'Configure and customize the table booking form and PHP backend'
+icon: 'calendar-check'
+---
+
+The BaresEficientes template includes a complete reservation system with a responsive booking form and PHP backend for processing table reservations via email.
+
+## Form Structure
+
+The reservation form is located in the Book A Table section (`#book-a-table`) and features a split layout with an image on the left and the form on the right.
+
+### Complete Form HTML
+
+```html index.html
+<form action="forms/book-a-table.php" method="post" role="form" class="php-email-form">
+  <div class="row gy-4">
+    <div class="col-lg-4 col-md-6">
+      <input type="text" name="name" class="form-control" id="name" placeholder="Nombre" required="">
+    </div>
+    <div class="col-lg-4 col-md-6">
+      <input type="email" class="form-control" name="email" id="email" placeholder="Email" required="">
+    </div>
+    <div class="col-lg-4 col-md-6">
+      <input type="text" class="form-control" name="phone" id="phone" placeholder="Celular" required="">
+    </div>
+    <div class="col-lg-4 col-md-6">
+      <input type="date" name="date" class="form-control" id="date" placeholder="Fecha" required="">
+    </div>
+    <div class="col-lg-4 col-md-6">
+      <input type="time" class="form-control" name="time" id="time" placeholder="Hora de reserva" required="">
+    </div>
+    <div class="col-lg-4 col-md-6">
+      <input type="number" class="form-control" name="people" id="people" placeholder="Numero de Personas" required="">
+    </div>
+  </div>
+
+  <div class="form-group mt-3">
+    <textarea class="form-control" name="message" rows="5" placeholder="Message"></textarea>
+  </div>
+
+  <div class="text-center mt-3">
+    <div class="loading">Cargando</div>
+    <div class="error-message"></div>
+    <div class="sent-message">Su solicitud de reserva fue enviada. Le devolveremos la llamada o le enviaremos un correo electrónico para confirmar su reserva. ¡Gracias!</div>
+    <button type="submit">Reserva una mesa</button>
+  </div>
+</form>
+```
+
+## Form Fields
+
+The reservation form collects the following information:
+
+<AccordionGroup>
+  <Accordion title="Contact Information">
+    - **Name** (`name`): Text input for customer's name
+    - **Email** (`email`): Email input with validation
+    - **Phone** (`phone`): Text input for contact number
+  </Accordion>
+
+  <Accordion title="Reservation Details">
+    - **Date** (`date`): Date picker for reservation date
+    - **Time** (`time`): Time picker for reservation time
+    - **People** (`people`): Number input for party size
+  </Accordion>
+
+  <Accordion title="Additional Information">
+    - **Message** (`message`): Optional textarea for special requests
+  </Accordion>
+</AccordionGroup>
+
+## PHP Backend
+
+The form submits to `forms/book-a-table.php` which processes the reservation:
+
+```php forms/book-a-table.php
+<?php
+  // Replace contact@example.com with your real receiving email address
+  $receiving_email_address = 'contact@example.com';
+
+  if( file_exists($php_email_form = '../assets/vendor/php-email-form/php-email-form.php' )) {
+    include( $php_email_form );
+  } else {
+    die( 'Unable to load the "PHP Email Form" Library!');
+  }
+
+  $book_a_table = new PHP_Email_Form;
+  $book_a_table->ajax = true;
+  
+  $book_a_table->to = $receiving_email_address;
+  $book_a_table->from_name = $_POST['name'];
+  $book_a_table->from_email = $_POST['email'];
+  $book_a_table->subject = "New table booking request from the website";
+
+  $book_a_table->add_message( $_POST['name'], 'Name');
+  $book_a_table->add_message( $_POST['email'], 'Email');
+  $book_a_table->add_message( $_POST['phone'], 'Phone', 4);
+  $book_a_table->add_message( $_POST['date'], 'Date', 4);
+  $book_a_table->add_message( $_POST['time'], 'Time', 4);
+  $book_a_table->add_message( $_POST['people'], '# of people', 1);
+  $book_a_table->add_message( $_POST['message'], 'Message');
+
+  echo $book_a_table->send();
+?>
+```
+
+## Configuration Steps
+
+<Steps>
+  <Step title="Set Receiving Email">
+    Open `forms/book-a-table.php` and update line 10:
+    ```php
+    $receiving_email_address = 'your-email@example.com';
+    ```
+  </Step>
+  
+  <Step title="Install PHP Email Form Library">
+    The template requires the PHP Email Form library (available in pro version). Place it in:
+    ```
+    assets/vendor/php-email-form/php-email-form.php
+    ```
+  </Step>
+  
+  <Step title="Configure SMTP (Optional)">
+    For better deliverability, configure SMTP settings:
+    ```php
+    $book_a_table->smtp = array(
+      'host' => 'smtp.example.com',
+      'username' => 'your-username',
+      'password' => 'your-password',
+      'port' => '587'
+    );
+    ```
+  </Step>
+  
+  <Step title="Test the Form">
+    Submit a test reservation and verify the email is received at your configured address.
+  </Step>
+</Steps>
+
+## Form Validation
+
+All required fields use HTML5 validation:
+
+<CodeGroup>
+```html Required Text
+<input type="text" name="name" class="form-control" id="name" placeholder="Nombre" required="">
+```
+
+```html Required Email
+<input type="email" class="form-control" name="email" id="email" placeholder="Email" required="">
+```
+
+```html Required Date
+<input type="date" name="date" class="form-control" id="date" placeholder="Fecha" required="">
+```
+</CodeGroup>
+
+## Section Layout
+
+The booking section uses a two-column layout:
+
+```html index.html
+<section id="book-a-table" class="book-a-table section">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Reserva una mesa</h2>
+    <p><span>Elige</span> <span class="description-title">la fecha y hora<br></span></p>
+  </div>
+
+  <div class="container">
+    <div class="row g-0" data-aos="fade-up" data-aos-delay="100">
+      <div class="col-lg-4 reservation-img" style="background-image: url(assets/img/mesa_2.jpg);"></div>
+      
+      <div class="col-lg-8 d-flex align-items-center reservation-form-bg" data-aos="fade-up" data-aos-delay="200">
+        <!-- Form goes here -->
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+## Response Messages
+
+The form displays different messages based on submission status:
+
+<Tabs>
+  <Tab title="Loading">
+    ```html
+    <div class="loading">Cargando</div>
+    ```
+    Shown while the form is being submitted.
+  </Tab>
+  
+  <Tab title="Error">
+    ```html
+    <div class="error-message"></div>
+    ```
+    Displays error messages if submission fails.
+  </Tab>
+  
+  <Tab title="Success">
+    ```html
+    <div class="sent-message">
+      Su solicitud de reserva fue enviada. Le devolveremos la llamada o le enviaremos un correo electrónico para confirmar su reserva. ¡Gracias!
+    </div>
+    ```
+    Confirms successful submission.
+  </Tab>
+</Tabs>
+
+## Email Message Format
+
+The PHP backend processes fields and formats them for email:
+
+```php
+$book_a_table->add_message( $_POST['name'], 'Name');
+$book_a_table->add_message( $_POST['email'], 'Email');
+$book_a_table->add_message( $_POST['phone'], 'Phone', 4);
+$book_a_table->add_message( $_POST['date'], 'Date', 4);
+$book_a_table->add_message( $_POST['time'], 'Time', 4);
+$book_a_table->add_message( $_POST['people'], '# of people', 1);
+$book_a_table->add_message( $_POST['message'], 'Message');
+```
+
+The third parameter specifies minimum character length for validation.
+
+## Customization Options
+
+<CardGroup cols={2}>
+  <Card title="Add New Fields" icon="plus-circle">
+    Add input fields to collect additional information like dietary restrictions or occasion type.
+  </Card>
+  
+  <Card title="Change Image" icon="image">
+    Replace `assets/img/mesa_2.jpg` with your own restaurant image in the `reservation-img` div.
+  </Card>
+  
+  <Card title="Modify Placeholders" icon="language">
+    Update placeholder text to match your language or terminology preferences.
+  </Card>
+  
+  <Card title="Adjust Layout" icon="table-columns">
+    Change column classes (`col-lg-4`, `col-lg-8`) to adjust the image/form ratio.
+  </Card>
+</CardGroup>
+
+<Note>
+The form uses AJAX submission, so the page doesn't reload when users submit their reservation.
+</Note>
+
+## Integration with Navigation
+
+The reservation form is linked from multiple places:
+
+```html
+<!-- Header button -->
+<a class="btn-getstarted" href="index.html#book-a-table">Reserva una mesa</a>
+
+<!-- Hero section button -->
+<a href="#book-a-table" class="btn-get-started">Reserva aqui</a>
+```
+
+## Section Location
+
+The reservation system is located at **lines 924-979** in `index.html` with the ID `#book-a-table`.
+
+<Tip>
+Ensure your server has PHP mail functionality enabled or configure SMTP for reliable email delivery.
+</Tip>

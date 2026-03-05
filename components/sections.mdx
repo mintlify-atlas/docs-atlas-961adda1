@@ -1,0 +1,584 @@
+---
+title: 'Sections'
+description: 'Major page sections including hero, about, stats, testimonials and more'
+icon: 'layer-group'
+---
+
+## Overview
+
+BaresEficientes uses a modular section-based design with Bootstrap grid system and AOS (Animate On Scroll) animations. Each section is self-contained and can be customized or removed independently.
+
+## Hero Section
+
+The hero section is the first impression visitors see, featuring a split layout with text content and an image.
+
+```html index.html
+<section id="hero" class="hero section light-background">
+  <div class="container">
+    <div class="row gy-4 justify-content-center justify-content-lg-between">
+      <div class="col-lg-5 order-2 order-lg-1 d-flex flex-column justify-content-center">
+        <h1 data-aos="fade-up">"Bebidas Especiales"<br>Cada cliente merece una bebida especial</h1>
+        <p data-aos="fade-up" data-aos-delay="100">Desde cócteles artesanales hasta mezclas exclusivas, cada sorbo está diseñado para sorprenderte.</p>
+        <div class="d-flex" data-aos="fade-up" data-aos-delay="200">
+          <a href="#book-a-table" class="btn-get-started">Reserva aqui</a>
+          <a href="https://www.youtube.com/watch?v=0kRFuvdR3Xw&ab_channel=SupayPublicidad%26Marketing" 
+             class="glightbox btn-watch-video d-flex align-items-center">
+            <i class="bi bi-play-circle"></i>
+            <span>Conoce nuestros espacios</span>
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-5 order-1 order-lg-2 hero-img" data-aos="zoom-out">
+        <img src="assets/img/hero-img1.jpg" class="img-fluid animated" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+### Hero Section Breakdown
+
+<Tabs>
+  <Tab title="Layout">
+    - Uses Bootstrap's 2-column grid (`col-lg-5` on each side)
+    - Reverses order on mobile: image first, content second
+    - Centers content vertically with flexbox
+  </Tab>
+  <Tab title="Animations">
+    - `data-aos="fade-up"` - Fade and slide up animation
+    - `data-aos-delay="100"` - Stagger animations by 100ms
+    - `data-aos="zoom-out"` - Zoom out effect for image
+  </Tab>
+  <Tab title="CTAs">
+    Two call-to-action buttons:
+    - Primary: "Reserva aqui" - links to booking form
+    - Secondary: Video lightbox with GLightbox
+  </Tab>
+</Tabs>
+
+### Customizing Hero Content
+
+```html
+<h1 data-aos="fade-up">Your Main Headline</h1>
+<p data-aos="fade-up" data-aos-delay="100">Your supporting text</p>
+```
+
+## About Section
+
+The about section tells your brand story with images, text, and a call-to-action for table reservations.
+
+```html index.html
+<section id="about" class="about section">
+  <!-- Section Title -->
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Nosotros<br></h2>
+    <p><span>Conoce mas</span> <span class="description-title">De nosotros</span></p>
+  </div>
+
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
+        <img src="assets/img/about2.jpg" class="img-fluid mb-4" alt="">
+        <div class="book-a-table">
+          <h3>Reservar una mesa</h3>
+          <p>+57 3105281302</p>
+        </div>
+      </div>
+      <div class="col-lg-5" data-aos="fade-up" data-aos-delay="250">
+        <div class="content ps-0 ps-lg-5">
+          <p class="fst-italic">
+            Nuestro equipo de expertos en mixología trabaja constantemente en nuevas recetas y combinaciones para ofrecerte bebidas únicas y sabores sorprendentes.
+          </p>
+          <ul>
+            <li><i class="bi bi-check-circle-fill"></i> <span>Respetamos las raíces de la coctelería tradicional, pero también estamos abiertos a la innovación.</span></li>
+            <li><i class="bi bi-check-circle-fill"></i> <span>Ya sea que vengas solo, con amigos o descubrir algo nuevo en pareja, nuestro equipo te recibirá con los brazos abiertos.</span></li>
+            <li><i class="bi bi-check-circle-fill"></i> <span>Ofrecemos una experiencia que combina buen servicio, ambiente acogedor y sabores únicos.</span></li>
+          </ul>
+          <p>
+            Aquí, cada detalle está pensado para que vivas un momento inolvidable. Te invitamos a disfrutar, descubrir y saborear. ¡Explora nuestro menú, elige tu cóctel y déjanos brindarte una experiencia auténtica.
+          </p>
+          <div class="position-relative mt-4">
+            <img src="assets/img/about_22.jpg" class="img-fluid" alt="">
+            <a href="https://www.youtube.com/watch?v=0kRFuvdR3Xw" class="glightbox pulsating-play-btn"></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+### Section Title Pattern
+
+All sections use a consistent title structure:
+
+```html
+<div class="container section-title" data-aos="fade-up">
+  <h2>Section Name</h2>
+  <p><span>Prefix Text</span> <span class="description-title">Main Title</span></p>
+</div>
+```
+
+## Why Us Section
+
+Highlights key differentiators with icon boxes in a responsive grid.
+
+```html index.html
+<section id="why-us" class="why-us section light-background">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+        <div class="why-box">
+          <h3>¿Y los precios?</h3>
+          <p>
+            Disfrutar de cócteles de alta calidad no debería ser inaccesible. Por eso, ofrecemos precios competitivos que te permiten vivir una experiencia de lujo sin preocupaciones.
+          </p>
+          <div class="text-center">
+            <a href="#" class="more-btn"><span>Mas..</span> <i class="bi bi-chevron-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-8 d-flex align-items-stretch">
+        <div class="row gy-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="col-xl-4">
+            <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+              <i class="bi bi-clipboard-data"></i>
+              <h4>Atención Personalizada</h4>
+              <p>Nos encanta recibirte y asegurarnos de que cada visita supere tus expectativas</p>
+            </div>
+          </div>
+
+          <div class="col-xl-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+              <i class="bi bi-gem"></i>
+              <h4>Experiencias Únicas y Noches Temáticas</h4>
+              <p>Desde nuestras noches de mixología en vivo hasta eventos temáticos, siempre encontrarás algo diferente y emocionante para disfrutar.</p>
+            </div>
+          </div>
+
+          <div class="col-xl-4" data-aos="fade-up" data-aos-delay="400">
+            <div class="icon-box d-flex flex-column justify-content-center align-items-center">
+              <i class="bi bi-inboxes"></i>
+              <h4>Ambiente Incomparable</h4>
+              <p>Desde la música hasta la iluminación, cada detalle está pensado para crear el ambiente ideal para disfrutar con amigos, celebrar o simplemente</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+### Icon Box Component
+
+```html
+<div class="icon-box d-flex flex-column justify-content-center align-items-center">
+  <i class="bi bi-clipboard-data"></i>
+  <h4>Feature Title</h4>
+  <p>Feature description text</p>
+</div>
+```
+
+## Stats Section
+
+Displays animated counters over a background image using PureCounter library.
+
+```html index.html
+<section id="stats" class="stats section dark-background">
+  <img src="assets/img/stats-bg2.jpg" alt="" data-aos="fade-in">
+
+  <div class="container position-relative" data-aos="fade-up" data-aos-delay="100">
+    <div class="row gy-4">
+      <div class="col-lg-3 col-md-6">
+        <div class="stats-item text-center w-100 h-100">
+          <span data-purecounter-start="0" 
+                data-purecounter-end="232" 
+                data-purecounter-duration="1" 
+                class="purecounter"></span>
+          <p>Clientes de la semana</p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="stats-item text-center w-100 h-100">
+          <span data-purecounter-start="0" 
+                data-purecounter-end="3" 
+                data-purecounter-duration="1" 
+                class="purecounter"></span>
+          <p>Productos nuevos</p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="stats-item text-center w-100 h-100">
+          <span data-purecounter-start="0" 
+                data-purecounter-end="11453" 
+                data-purecounter-duration="1" 
+                class="purecounter"></span>
+          <p>Horas de atención</p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="stats-item text-center w-100 h-100">
+          <span data-purecounter-start="0" 
+                data-purecounter-end="12" 
+                data-purecounter-duration="1" 
+                class="purecounter"></span>
+          <p>Colaboradores</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+### PureCounter Attributes
+
+<ParamField path="data-purecounter-start" type="number" default="0">
+  Starting number for the animation
+</ParamField>
+
+<ParamField path="data-purecounter-end" type="number" required>
+  Target number to count up to
+</ParamField>
+
+<ParamField path="data-purecounter-duration" type="number" default="1">
+  Animation duration in seconds
+</ParamField>
+
+### JavaScript Initialization
+
+```javascript main.js
+/**
+ * Initiate Pure Counter
+ */
+new PureCounter();
+```
+
+## Testimonials Section
+
+Showcases customer reviews using Swiper carousel.
+
+```html index.html
+<section id="testimonials" class="testimonials section light-background">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Testimonios</h2>
+    <p>Que dicen <span class="description-title">Nuestros clientes</span></p>
+  </div>
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="swiper init-swiper">
+      <script type="application/json" class="swiper-config">
+        {
+          "loop": true,
+          "speed": 600,
+          "autoplay": {
+            "delay": 5000
+          },
+          "slidesPerView": "auto",
+          "pagination": {
+            "el": ".swiper-pagination",
+            "type": "bullets",
+            "clickable": true
+          }
+        }
+      </script>
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="testimonial-item">
+            <div class="row gy-4 justify-content-center">
+              <div class="col-lg-6">
+                <div class="testimonial-content">
+                  <p>
+                    <i class="bi bi-quote quote-icon-left"></i>
+                    <span>"Cada visita es única. La atmósfera es perfecta, y los cócteles, ¡simplemente increíbles! Nunca había probado un Old Fashioned tan bien preparado."</span>
+                    <i class="bi bi-quote quote-icon-right"></i>
+                  </p>
+                  <h3>Juan Murcia</h3>
+                  <h4>Cliente recurrente &amp; Director financiero de una empresa multinacional</h4>
+                  <div class="stars">
+                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-2 text-center">
+                <img src="assets/img/testimonials/testimonials-1.jpg" class="img-fluid testimonial-img" alt="">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+```
+
+### Swiper Configuration
+
+Swiper settings are defined in a JSON script tag:
+
+```json
+{
+  "loop": true,
+  "speed": 600,
+  "autoplay": {
+    "delay": 5000
+  },
+  "slidesPerView": "auto",
+  "pagination": {
+    "el": ".swiper-pagination",
+    "type": "bullets",
+    "clickable": true
+  }
+}
+```
+
+### Adding a Testimonial
+
+```html
+<div class="swiper-slide">
+  <div class="testimonial-item">
+    <div class="row gy-4 justify-content-center">
+      <div class="col-lg-6">
+        <div class="testimonial-content">
+          <p>
+            <i class="bi bi-quote quote-icon-left"></i>
+            <span>"Your testimonial text here"</span>
+            <i class="bi bi-quote quote-icon-right"></i>
+          </p>
+          <h3>Customer Name</h3>
+          <h4>Title or Description</h4>
+          <div class="stars">
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+            <i class="bi bi-star-fill"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-2 text-center">
+        <img src="assets/img/testimonials/your-image.jpg" class="img-fluid testimonial-img" alt="">
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+## Bootstrap Grid System
+
+All sections use Bootstrap's 12-column grid system.
+
+### Common Grid Classes
+
+<CodeGroup>
+```html Two Columns
+<div class="row">
+  <div class="col-lg-6">Left Column</div>
+  <div class="col-lg-6">Right Column</div>
+</div>
+```
+
+```html Three Columns
+<div class="row">
+  <div class="col-lg-4">Column 1</div>
+  <div class="col-lg-4">Column 2</div>
+  <div class="col-lg-4">Column 3</div>
+</div>
+```
+
+```html Four Columns
+<div class="row">
+  <div class="col-lg-3 col-md-6">Column 1</div>
+  <div class="col-lg-3 col-md-6">Column 2</div>
+  <div class="col-lg-3 col-md-6">Column 3</div>
+  <div class="col-lg-3 col-md-6">Column 4</div>
+</div>
+```
+
+```html Asymmetric Layout
+<div class="row">
+  <div class="col-lg-8">Main Content (66%)</div>
+  <div class="col-lg-4">Sidebar (33%)</div>
+</div>
+```
+</CodeGroup>
+
+### Responsive Breakpoints
+
+- `col-` - Extra small devices (< 576px)
+- `col-sm-` - Small devices (≥ 576px)
+- `col-md-` - Medium devices (≥ 768px)
+- `col-lg-` - Large devices (≥ 992px)
+- `col-xl-` - Extra large devices (≥ 1200px)
+
+## AOS Animation Attributes
+
+Animate On Scroll (AOS) library provides smooth scroll animations.
+
+### Available Animations
+
+<Tabs>
+  <Tab title="Fade">
+    ```html
+    <div data-aos="fade-up">Fade up</div>
+    <div data-aos="fade-down">Fade down</div>
+    <div data-aos="fade-left">Fade left</div>
+    <div data-aos="fade-right">Fade right</div>
+    <div data-aos="fade-in">Fade in</div>
+    ```
+  </Tab>
+  <Tab title="Zoom">
+    ```html
+    <div data-aos="zoom-in">Zoom in</div>
+    <div data-aos="zoom-out">Zoom out</div>
+    <div data-aos="zoom-in-up">Zoom in up</div>
+    ```
+  </Tab>
+  <Tab title="Flip">
+    ```html
+    <div data-aos="flip-left">Flip left</div>
+    <div data-aos="flip-right">Flip right</div>
+    <div data-aos="flip-up">Flip up</div>
+    ```
+  </Tab>
+</Tabs>
+
+### Animation Options
+
+<ParamField path="data-aos" type="string" required>
+  Animation type (e.g., "fade-up", "zoom-in")
+</ParamField>
+
+<ParamField path="data-aos-delay" type="number" default="0">
+  Delay in milliseconds before animation starts
+</ParamField>
+
+<ParamField path="data-aos-duration" type="number" default="600">
+  Animation duration in milliseconds
+</ParamField>
+
+<ParamField path="data-aos-easing" type="string" default="ease-in-out">
+  Easing function for the animation
+</ParamField>
+
+<ParamField path="data-aos-once" type="boolean" default="true">
+  Whether animation should happen only once
+</ParamField>
+
+### AOS Initialization
+
+```javascript main.js
+function aosInit() {
+  AOS.init({
+    duration: 600,
+    easing: 'ease-in-out',
+    once: true,
+    mirror: false
+  });
+}
+window.addEventListener('load', aosInit);
+```
+
+## Section Background Classes
+
+<Tabs>
+  <Tab title="Light Background">
+    ```html
+    <section class="section light-background">
+      <!-- Content -->
+    </section>
+    ```
+    Used for: Hero, Why Us, Testimonials, Gallery
+  </Tab>
+  <Tab title="Dark Background">
+    ```html
+    <section class="section dark-background">
+      <img src="assets/img/bg.jpg" alt="" data-aos="fade-in">
+      <div class="container position-relative">
+        <!-- Content -->
+      </div>
+    </section>
+    ```
+    Used for: Stats section with background image overlay
+  </Tab>
+  <Tab title="Default">
+    ```html
+    <section class="section">
+      <!-- Content -->
+    </section>
+    ```
+    Used for: About, regular content sections
+  </Tab>
+</Tabs>
+
+## Creating Custom Sections
+
+<Steps>
+  <Step title="Section Structure">
+    Start with the basic section HTML structure:
+    ```html
+    <section id="custom-section" class="custom-section section">
+      <div class="container">
+        <!-- Content -->
+      </div>
+    </section>
+    ```
+  </Step>
+  <Step title="Add Section Title">
+    Include the standard section title pattern:
+    ```html
+    <div class="container section-title" data-aos="fade-up">
+      <h2>Section Heading</h2>
+      <p><span>Prefix</span> <span class="description-title">Title</span></p>
+    </div>
+    ```
+  </Step>
+  <Step title="Add Grid Layout">
+    Use Bootstrap grid for responsive layout:
+    ```html
+    <div class="row gy-4">
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+        <!-- Content -->
+      </div>
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+        <!-- Content -->
+      </div>
+    </div>
+    ```
+  </Step>
+  <Step title="Add to Navigation">
+    Update the header navigation to include your new section:
+    ```html
+    <li><a href="#custom-section">Custom Section</a></li>
+    ```
+  </Step>
+</Steps>
+
+## Performance Considerations
+
+<Warning>
+  **Image Optimization**: Compress images before uploading. Large hero and background images can significantly impact page load time.
+</Warning>
+
+<Note>
+  Use lazy loading for images below the fold:
+  ```html
+  <img src="image.jpg" loading="lazy" alt="Description">
+  ```
+</Note>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Navigation" icon="bars" href="/components/navigation">
+    Configure header and menu
+  </Card>
+  <Card title="Forms" icon="envelope" href="/components/forms">
+    Set up contact and booking forms
+  </Card>
+</CardGroup>

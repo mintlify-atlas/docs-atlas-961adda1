@@ -1,0 +1,739 @@
+---
+title: 'Configuration'
+description: 'Configure email forms, Google Maps, analytics, and third-party integrations'
+---
+
+# Configuration & Integrations
+
+This guide covers technical configuration including email forms, Google Maps embedding, analytics tracking, and vendor library settings.
+
+## PHP Email Forms
+
+BaresEficientes uses PHP email forms for contact and reservation submissions. Two forms are included:
+
+1. **Contact Form** - General inquiries
+2. **Reservation Form** - Table booking requests
+
+### Contact Form Configuration
+
+**File**: `forms/contact.php`
+
+<CodeGroup>
+```php forms/contact.php
+<?php
+  /**
+  * Requires the "PHP Email Form" library
+  * The library should be uploaded to: vendor/php-email-form/php-email-form.php
+  */
+
+  // Replace contact@example.com with your real receiving email address
+  $receiving_email_address = 'contact@example.com';
+
+  if( file_exists($php_email_form = '../assets/vendor/php-email-form/php-email-form.php' )) {
+    include( $php_email_form );
+  } else {
+    die( 'Unable to load the "PHP Email Form" Library!');
+  }
+
+  $contact = new PHP_Email_Form;
+  $contact->ajax = true;
+  
+  $contact->to = $receiving_email_address;
+  $contact->from_name = $_POST['name'];
+  $contact->from_email = $_POST['email'];
+  $contact->subject = $_POST['subject'];
+
+  // Uncomment below code if you want to use SMTP
+  /*
+  $contact->smtp = array(
+    'host' => 'example.com',
+    'username' => 'example',
+    'password' => 'pass',
+    'port' => '587'
+  );
+  */
+
+  $contact->add_message( $_POST['name'], 'From');
+  $contact->add_message( $_POST['email'], 'Email');
+  $contact->add_message( $_POST['message'], 'Message', 10);
+
+  echo $contact->send();
+?>
+```
+</CodeGroup>
+
+### Reservation Form Configuration
+
+**File**: `forms/book-a-table.php`
+
+<CodeGroup>
+```php forms/book-a-table.php
+<?php
+  // Replace contact@example.com with your real receiving email address
+  $receiving_email_address = 'contact@example.com';
+
+  if( file_exists($php_email_form = '../assets/vendor/php-email-form/php-email-form.php' )) {
+    include( $php_email_form );
+  } else {
+    die( 'Unable to load the "PHP Email Form" Library!');
+  }
+
+  $book_a_table = new PHP_Email_Form;
+  $book_a_table->ajax = true;
+  
+  $book_a_table->to = $receiving_email_address;
+  $book_a_table->from_name = $_POST['name'];
+  $book_a_table->from_email = $_POST['email'];
+  $book_a_table->subject = "New table booking request from the website";
+
+  // SMTP configuration (optional)
+  /*
+  $book_a_table->smtp = array(
+    'host' => 'example.com',
+    'username' => 'example',
+    'password' => 'pass',
+    'port' => '587'
+  );
+  */
+
+  $book_a_table->add_message( $_POST['name'], 'Name');
+  $book_a_table->add_message( $_POST['email'], 'Email');
+  $book_a_table->add_message( $_POST['phone'], 'Phone', 4);
+  $book_a_table->add_message( $_POST['date'], 'Date', 4);
+  $book_a_table->add_message( $_POST['time'], 'Time', 4);
+  $book_a_table->add_message( $_POST['people'], '# of people', 1);
+  $book_a_table->add_message( $_POST['message'], 'Message');
+
+  echo $book_a_table->send();
+?>
+```
+</CodeGroup>
+
+### Email Configuration Steps
+
+<Steps>
+  <Step title="Update Receiving Email">
+    In both `contact.php` and `book-a-table.php`, update line 10:
+    
+    ```php
+    $receiving_email_address = 'yourrestaurant@example.com';
+    ```
+    
+    Replace with the email address where you want to receive form submissions.
+  </Step>
+  
+  <Step title="Basic Configuration (PHP mail)">
+    The forms work out-of-the-box using PHP's `mail()` function if your server supports it.
+    
+    **Test your setup**: Submit a test form and check your inbox (and spam folder).
+  </Step>
+  
+  <Step title="SMTP Configuration (Recommended)">
+    For better deliverability, configure SMTP. Uncomment and update the SMTP block:
+    
+    ```php
+    $contact->smtp = array(
+      'host' => 'smtp.gmail.com',        // Your SMTP server
+      'username' => 'your@email.com',    // SMTP username
+      'password' => 'your-app-password', // SMTP password
+      'port' => '587'                     // SMTP port (587 for TLS, 465 for SSL)
+    );
+    ```
+  </Step>
+  
+  <Step title="Upload PHP Email Form Library">
+    The template requires the PHP Email Form library (pro version feature).
+    
+    Upload to: `assets/vendor/php-email-form/php-email-form.php`
+  </Step>
+</Steps>
+
+### SMTP Provider Examples
+
+<Tabs>
+  <Tab title="Gmail">
+    ```php
+    $contact->smtp = array(
+      'host' => 'smtp.gmail.com',
+      'username' => 'yourname@gmail.com',
+      'password' => 'your-app-password',  // Use App Password, not regular password
+      'port' => '587'
+    );
+    ```
+    
+    <Warning>
+    Gmail requires [App Passwords](https://support.google.com/accounts/answer/185833) when 2FA is enabled. Don't use your regular Gmail password.
+    </Warning>
+  </Tab>
+  
+  <Tab title="SendGrid">
+    ```php
+    $contact->smtp = array(
+      'host' => 'smtp.sendgrid.net',
+      'username' => 'apikey',  // Literally "apikey"
+      'password' => 'SG.your-api-key-here',
+      'port' => '587'
+    );
+    ```
+  </Tab>
+  
+  <Tab title="Mailgun">
+    ```php
+    $contact->smtp = array(
+      'host' => 'smtp.mailgun.org',
+      'username' => 'postmaster@your-domain.mailgun.org',
+      'password' => 'your-smtp-password',
+      'port' => '587'
+    );
+    ```
+  </Tab>
+  
+  <Tab title="cPanel/Hosting">
+    ```php
+    $contact->smtp = array(
+      'host' => 'mail.yourdomain.com',
+      'username' => 'noreply@yourdomain.com',
+      'password' => 'your-email-password',
+      'port' => '587'
+    );
+    ```
+  </Tab>
+</Tabs>
+
+### Form HTML Reference
+
+Contact form in `index.html` (Line 1100):
+
+```html
+<form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="600">
+  <div class="row gy-4">
+    <div class="col-md-6">
+      <input type="text" name="name" class="form-control" placeholder="Nombre" required="">
+    </div>
+    <div class="col-md-6">
+      <input type="email" class="form-control" name="email" placeholder="Email" required="">
+    </div>
+    <div class="col-md-12">
+      <input type="text" class="form-control" name="subject" placeholder="Asunto" required="">
+    </div>
+    <div class="col-md-12">
+      <textarea class="form-control" name="message" rows="6" placeholder="Mensaje" required=""></textarea>
+    </div>
+    <div class="col-md-12 text-center">
+      <div class="loading">Cargando</div>
+      <div class="error-message"></div>
+      <div class="sent-message">Tu mensaje ha sido enviado. ¡Gracias!</div>
+      <button type="submit">Enviar mensaje</button>
+    </div>
+  </div>
+</form>
+```
+
+<Tip>
+The form validation is handled by `assets/vendor/php-email-form/validate.js`. Messages are displayed via AJAX without page reload.
+</Tip>
+
+## Google Maps Integration
+
+Display your restaurant's location with an embedded Google Map.
+
+### Current Map Configuration
+
+**Location**: `index.html` Line 1052
+
+<CodeGroup>
+```html Current Google Maps Embed
+<iframe 
+  style="width: 100%; height: 400px; border:0;" 
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15899.647934553104!2d-73.97124845363668!3d4.954294740697332!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e407134543b3441%3A0x966da1d78caa2a49!2sFundaci%C3%B3n%20Parque%20Jaime%20Duque!5e0!3m2!1ses!2sco!4v1755116978734!5m2!1ses!2sco" 
+  allowfullscreen="" 
+  loading="lazy" 
+  referrerpolicy="no-referrer-when-downgrade" 
+  frameborder="0">
+</iframe>
+```
+</CodeGroup>
+
+### How to Update Google Maps
+
+<Steps>
+  <Step title="Find Your Location">
+    1. Go to [Google Maps](https://www.google.com/maps)
+    2. Search for your restaurant address
+    3. Click on your location to select it
+  </Step>
+  
+  <Step title="Get Embed Code">
+    1. Click the **Share** button
+    2. Select **Embed a map** tab
+    3. Choose map size (Medium or Large recommended)
+    4. Click **COPY HTML**
+  </Step>
+  
+  <Step title="Replace in index.html">
+    1. Open `index.html`
+    2. Go to line 1052
+    3. Replace the entire `<iframe>` tag with your new embed code
+    4. Ensure the iframe keeps `style="width: 100%; height: 400px; border:0;"`
+  </Step>
+</Steps>
+
+### Map Customization Options
+
+<Tabs>
+  <Tab title="Change Height">
+    ```html
+    <iframe style="width: 100%; height: 600px; border:0;" src="..."></iframe>
+    ```
+    Default is 400px. Increase for a taller map.
+  </Tab>
+  
+  <Tab title="Add Custom Styling">
+    Google Maps allows custom styling through the Maps JavaScript API. For advanced customization:
+    
+    1. Get a [Google Maps API key](https://developers.google.com/maps/documentation/javascript/get-api-key)
+    2. Use the [Maps JavaScript API](https://developers.google.com/maps/documentation/javascript/overview)
+    3. Apply [custom map styles](https://mapstyle.withgoogle.com/)
+  </Tab>
+  
+  <Tab title="Set Initial Zoom">
+    In the embed URL, find `!4f13.1` - this is the zoom level.
+    
+    - Lower number = zoomed out
+    - Higher number = zoomed in
+    - Range: 0-21
+  </Tab>
+</Tabs>
+
+<Warning>
+Make sure to update the text address in the Contact section (lines 1062-1063) to match your Google Maps location:
+
+```html
+<div>
+  <h3>Dirección</h3>
+  <p>G Lounge
+    Calle 140# 11-45 Torre HHC, Bogotá</p>
+</div>
+```
+</Warning>
+
+## Microsoft Clarity Analytics
+
+The template includes Microsoft Clarity for user behavior analytics.
+
+### Current Configuration
+
+**Location**: `index.html` Lines 11-18
+
+<CodeGroup>
+```html Clarity Tracking Code
+<!-- Clarity -->
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "sthw7rqoey");
+</script>
+```
+</CodeGroup>
+
+### Update Clarity Tracking ID
+
+<Steps>
+  <Step title="Create Clarity Account">
+    1. Go to [Microsoft Clarity](https://clarity.microsoft.com/)
+    2. Sign up with a Microsoft account (free)
+    3. Click **Add new project**
+  </Step>
+  
+  <Step title="Get Your Tracking ID">
+    1. Enter your website details
+    2. Copy the Clarity tracking ID (format: `xxxxxxxxxx`)
+  </Step>
+  
+  <Step title="Update index.html">
+    Replace `sthw7rqoey` with your tracking ID on line 17:
+    
+    ```javascript
+    })(window, document, "clarity", "script", "YOUR_TRACKING_ID");
+    ```
+  </Step>
+</Steps>
+
+<Tip>
+**What Clarity tracks:**
+- Heatmaps of where users click
+- Session recordings
+- User behavior patterns
+- Performance metrics
+
+All data is anonymous and privacy-friendly.
+</Tip>
+
+### Remove Clarity (Optional)
+
+If you prefer not to use analytics, simply delete lines 11-18 from `index.html`.
+
+## Google Analytics (Optional)
+
+To add Google Analytics for more detailed tracking:
+
+<Steps>
+  <Step title="Get GA4 Measurement ID">
+    1. Go to [Google Analytics](https://analytics.google.com/)
+    2. Create a GA4 property
+    3. Copy your Measurement ID (format: `G-XXXXXXXXXX`)
+  </Step>
+  
+  <Step title="Add to index.html">
+    Insert this code in the `<head>` section after line 18:
+    
+    ```html
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    ```
+  </Step>
+</Steps>
+
+## Swiper Carousel Configuration
+
+The template uses Swiper.js for carousels (Events, Testimonials, Gallery).
+
+### Events Carousel Configuration
+
+**Location**: `index.html` Lines 781-805
+
+<CodeGroup>
+```html Events Swiper Config
+<div class="swiper init-swiper">
+  <script type="application/json" class="swiper-config">
+    {
+      "loop": true,
+      "speed": 600,
+      "autoplay": {
+        "delay": 5000
+      },
+      "slidesPerView": "auto",
+      "pagination": {
+        "el": ".swiper-pagination",
+        "type": "bullets",
+        "clickable": true
+      },
+      "breakpoints": {
+        "320": {
+          "slidesPerView": 1,
+          "spaceBetween": 40
+        },
+        "1200": {
+          "slidesPerView": 3,
+          "spaceBetween": 1
+        }
+      }
+    }
+  </script>
+  <!-- Swiper slides here -->
+</div>
+```
+</CodeGroup>
+
+### Swiper Configuration Options
+
+<Tabs>
+  <Tab title="Autoplay">
+    Control automatic slide transitions:
+    
+    ```json
+    "autoplay": {
+      "delay": 5000,     // 5 seconds between slides
+      "disableOnInteraction": false
+    }
+    ```
+    
+    Set `"autoplay": false` to disable auto-scrolling.
+  </Tab>
+  
+  <Tab title="Speed">
+    Transition animation speed:
+    
+    ```json
+    "speed": 600  // milliseconds (600 = 0.6 seconds)
+    ```
+  </Tab>
+  
+  <Tab title="Loop">
+    Infinite scrolling:
+    
+    ```json
+    "loop": true  // or false
+    ```
+  </Tab>
+  
+  <Tab title="Navigation">
+    Add prev/next arrows:
+    
+    ```json
+    "navigation": {
+      "nextEl": ".swiper-button-next",
+      "prevEl": ".swiper-button-prev"
+    }
+    ```
+    
+    Also add the buttons to HTML:
+    ```html
+    <div class="swiper-button-next"></div>
+    <div class="swiper-button-prev"></div>
+    ```
+  </Tab>
+  
+  <Tab title="Responsive Breakpoints">
+    Different settings per screen size:
+    
+    ```json
+    "breakpoints": {
+      "320": {              // Mobile
+        "slidesPerView": 1,
+        "spaceBetween": 20
+      },
+      "768": {              // Tablet
+        "slidesPerView": 2,
+        "spaceBetween": 30
+      },
+      "1200": {             // Desktop
+        "slidesPerView": 3,
+        "spaceBetween": 40
+      }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+<Warning>
+Swiper configuration is embedded as JSON in `<script type="application/json">` tags. Make sure to use valid JSON syntax (double quotes, no trailing commas).
+</Warning>
+
+## AOS (Animate On Scroll) Configuration
+
+AOS provides scroll animations throughout the site.
+
+### Global AOS Settings
+
+**Location**: `assets/js/main.js` Lines 95-100
+
+```javascript
+function aosInit() {
+  AOS.init({
+    duration: 600,
+    easing: 'ease-in-out',
+    once: true,
+    mirror: false
+  });
+}
+```
+
+### AOS Configuration Options
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `duration` | 600 | Animation duration in milliseconds |
+| `easing` | 'ease-in-out' | Animation timing function |
+| `once` | true | Animate only once (not on scroll up) |
+| `mirror` | false | Animate out when scrolling past element |
+| `offset` | 120 | Offset from trigger point |
+
+### Using AOS on Elements
+
+In HTML, add `data-aos` attributes:
+
+```html
+<div data-aos="fade-up" data-aos-delay="100">
+  <!-- Content animates on scroll -->
+</div>
+```
+
+**Available animations**: fade-up, fade-down, fade-left, fade-right, zoom-in, zoom-out, flip-left, flip-right
+
+<Tip>
+See all animations at [AOS Documentation](https://michalsnik.github.io/aos/)
+</Tip>
+
+## Vendor Libraries
+
+The template includes several third-party libraries.
+
+### Library Locations
+
+```
+assets/vendor/
+├── bootstrap/          # Bootstrap 5.3.3
+├── bootstrap-icons/    # Icon font
+├── aos/               # Animate On Scroll
+├── glightbox/         # Lightbox for images
+├── swiper/            # Carousel/slider
+├── purecounter/       # Counting animations
+└── php-email-form/    # Form handling
+```
+
+### Loading Vendor Libraries
+
+**Location**: `index.html` Lines 29-34 (CSS) and Lines 1206-1211 (JS)
+
+```html
+<!-- Vendor CSS Files -->
+<link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+<link href="assets/vendor/aos/aos.css" rel="stylesheet">
+<link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+<link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+<!-- Vendor JS Files -->
+<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="assets/vendor/php-email-form/validate.js"></script>
+<script src="assets/vendor/aos/aos.js"></script>
+<script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+<script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+<script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+```
+
+<Warning>
+Do not remove vendor libraries unless you're certain they're not being used. Many features depend on these libraries.
+</Warning>
+
+## Environment Setup
+
+### Development Environment
+
+<Steps>
+  <Step title="Local Server">
+    You need a local PHP server to test forms. Options:
+    
+    - **XAMPP** (Windows/Mac/Linux)
+    - **MAMP** (Mac)
+    - **WAMP** (Windows)
+    - **PHP built-in server**: `php -S localhost:8000`
+  </Step>
+  
+  <Step title="File Structure">
+    Ensure all files maintain the correct relative paths:
+    ```
+    /
+    ├── index.html
+    ├── assets/
+    │   ├── css/
+    │   ├── js/
+    │   ├── img/
+    │   └── vendor/
+    └── forms/
+        ├── contact.php
+        └── book-a-table.php
+    ```
+  </Step>
+  
+  <Step title="Test Forms">
+    1. Start your local server
+    2. Navigate to `http://localhost:8000` (or your server URL)
+    3. Submit test forms
+    4. Check error logs if forms don't work
+  </Step>
+</Steps>
+
+### Production Deployment
+
+<Tabs>
+  <Tab title="Requirements">
+    - PHP 7.0 or higher
+    - PHP `mail()` function enabled OR SMTP credentials
+    - HTTPS recommended (free with Let's Encrypt)
+    - Modern web server (Apache/Nginx)
+  </Tab>
+  
+  <Tab title="Upload Files">
+    Via FTP/SFTP, upload all files maintaining the directory structure.
+    
+    **Do not upload**:
+    - `.git/` directory (if present)
+    - `README.md` or documentation files
+    - Any local development files
+  </Tab>
+  
+  <Tab title="Set Permissions">
+    ```bash
+    chmod 644 index.html
+    chmod 644 forms/*.php
+    chmod 755 assets/
+    ```
+  </Tab>
+  
+  <Tab title="Test Everything">
+    - [ ] Homepage loads correctly
+    - [ ] All images display
+    - [ ] Navigation works
+    - [ ] Contact form sends email
+    - [ ] Reservation form sends email
+    - [ ] Google Maps displays
+    - [ ] Carousels/sliders work
+    - [ ] Mobile responsive design
+  </Tab>
+</Tabs>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Forms not sending emails">
+    **Possible causes:**
+    
+    1. **PHP mail() not configured**: Configure SMTP instead
+    2. **Wrong email address**: Check `$receiving_email_address`
+    3. **PHP Email Form library missing**: Upload the library file
+    4. **Server restrictions**: Contact your hosting provider
+    5. **Emails going to spam**: Configure SPF/DKIM records
+    
+    **Debug steps:**
+    ```php
+    // Add to top of contact.php
+    error_reporting(E_ALL);
+    ini_set('display_errors', 1);
+    ```
+  </Accordion>
+  
+  <Accordion title="Google Maps not showing">
+    1. Check if the iframe URL is complete
+    2. Verify your internet connection
+    3. Check browser console for errors
+    4. Ensure no ad blockers are interfering
+    5. Validate HTML syntax around the iframe
+  </Accordion>
+  
+  <Accordion title="Swiper carousel not working">
+    1. Check JSON syntax in swiper-config (no trailing commas!)
+    2. Verify swiper-bundle.min.js is loaded
+    3. Check browser console for JavaScript errors
+    4. Ensure `.swiper` and `.swiper-slide` classes are present
+  </Accordion>
+  
+  <Accordion title="Analytics not tracking">
+    1. Verify tracking ID is correct
+    2. Clear browser cache
+    3. Check in incognito/private mode
+    4. Wait 24-48 hours for data to appear
+    5. Use browser extensions to verify tracking (e.g., Tag Assistant)
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Styling Guide" icon="palette" href="/customization/styling">
+    Customize colors, fonts, and design
+  </Card>
+  
+  <Card title="Content Updates" icon="pen" href="/customization/content">
+    Update text, images, and menu items
+  </Card>
+</CardGroup>

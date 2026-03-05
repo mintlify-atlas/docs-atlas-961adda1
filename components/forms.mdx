@@ -1,0 +1,666 @@
+---
+title: 'Forms'
+description: 'Contact and table reservation forms with PHP backend integration'
+icon: 'envelope'
+---
+
+## Overview
+
+BaresEficientes includes two fully functional forms with PHP backend processing and AJAX submission. Both forms use the PHP Email Form library for secure email delivery and validation.
+
+## Forms Included
+
+<CardGroup cols={2}>
+  <Card title="Book a Table" icon="calendar">
+    Table reservation form with date, time, and party size
+  </Card>
+  <Card title="Contact Form" icon="envelope">
+    General contact form for inquiries and messages
+  </Card>
+</CardGroup>
+
+## Book a Table Form
+
+The reservation form allows customers to book tables with specific dates, times, and party sizes.
+
+### HTML Structure
+
+```html index.html
+<section id="book-a-table" class="book-a-table section">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Reserva una mesa</h2>
+    <p><span>Elige</span> <span class="description-title">la fecha y hora<br></span></p>
+  </div>
+
+  <div class="container">
+    <div class="row g-0" data-aos="fade-up" data-aos-delay="100">
+      <div class="col-lg-4 reservation-img" style="background-image: url(assets/img/mesa_2.jpg);"></div>
+
+      <div class="col-lg-8 d-flex align-items-center reservation-form-bg" data-aos="fade-up" data-aos-delay="200">
+        <form action="forms/book-a-table.php" method="post" role="form" class="php-email-form">
+          <div class="row gy-4">
+            <div class="col-lg-4 col-md-6">
+              <input type="text" name="name" class="form-control" id="name" placeholder="Nombre" required="">
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <input type="email" class="form-control" name="email" id="email" placeholder="Email" required="">
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <input type="text" class="form-control" name="phone" id="phone" placeholder="Celular" required="">
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <input type="date" name="date" class="form-control" id="date" placeholder="Fecha" required="">
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <input type="time" class="form-control" name="time" id="time" placeholder="Hora de reserva" required="">
+            </div>
+            <div class="col-lg-4 col-md-6">
+              <input type="number" class="form-control" name="people" id="people" placeholder="Numero de Personas" required="">
+            </div>
+          </div>
+
+          <div class="form-group mt-3">
+            <textarea class="form-control" name="message" rows="5" placeholder="Message"></textarea>
+          </div>
+
+          <div class="text-center mt-3">
+            <div class="loading">Cargando</div>
+            <div class="error-message"></div>
+            <div class="sent-message">Su solicitud de reserva fue enviada. Le devolveremos la llamada o le enviaremos un correo electrónico para confirmar su reserva. ¡Gracias!</div>
+            <button type="submit">Reserva una mesa</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+### Form Fields
+
+<ParamField path="name" type="text" required>
+  Customer's full name
+</ParamField>
+
+<ParamField path="email" type="email" required>
+  Customer's email address for confirmation
+</ParamField>
+
+<ParamField path="phone" type="text" required>
+  Contact phone number
+</ParamField>
+
+<ParamField path="date" type="date" required>
+  Reservation date (uses HTML5 date picker)
+</ParamField>
+
+<ParamField path="time" type="time" required>
+  Reservation time (uses HTML5 time picker)
+</ParamField>
+
+<ParamField path="people" type="number" required>
+  Number of guests
+</ParamField>
+
+<ParamField path="message" type="textarea">
+  Optional special requests or notes
+</ParamField>
+
+### PHP Backend
+
+```php forms/book-a-table.php
+<?php
+  /**
+  * Requires the "PHP Email Form" library
+  * The "PHP Email Form" library is available only in the pro version of the template
+  * The library should be uploaded to: vendor/php-email-form/php-email-form.php
+  * For more info and help: https://bootstrapmade.com/php-email-form/
+  */
+
+  // Replace contact@example.com with your real receiving email address
+  $receiving_email_address = 'contact@example.com';
+
+  if( file_exists($php_email_form = '../assets/vendor/php-email-form/php-email-form.php' )) {
+    include( $php_email_form );
+  } else {
+    die( 'Unable to load the "PHP Email Form" Library!');
+  }
+
+  $book_a_table = new PHP_Email_Form;
+  $book_a_table->ajax = true;
+  
+  $book_a_table->to = $receiving_email_address;
+  $book_a_table->from_name = $_POST['name'];
+  $book_a_table->from_email = $_POST['email'];
+  $book_a_table->subject = "New table booking request from the website";
+
+  // Uncomment below code if you want to use SMTP to send emails. You need to enter your correct SMTP credentials
+  /*
+  $book_a_table->smtp = array(
+    'host' => 'example.com',
+    'username' => 'example',
+    'password' => 'pass',
+    'port' => '587'
+  );
+  */
+
+  $book_a_table->add_message( $_POST['name'], 'Name');
+  $book_a_table->add_message( $_POST['email'], 'Email');
+  $book_a_table->add_message( $_POST['phone'], 'Phone', 4);
+  $book_a_table->add_message( $_POST['date'], 'Date', 4);
+  $book_a_table->add_message( $_POST['time'], 'Time', 4);
+  $book_a_table->add_message( $_POST['people'], '# of people', 1);
+  $book_a_table->add_message( $_POST['message'], 'Message');
+
+  echo $book_a_table->send();
+?>
+```
+
+### Configuration Steps
+
+<Steps>
+  <Step title="Update Email Address">
+    Change the receiving email address in the PHP file:
+    ```php
+    $receiving_email_address = 'your-email@example.com';
+    ```
+  </Step>
+  <Step title="Install PHP Email Form Library">
+    The pro version includes the library. Place it at:
+    ```
+    assets/vendor/php-email-form/php-email-form.php
+    ```
+  </Step>
+  <Step title="Configure SMTP (Optional)">
+    For better deliverability, uncomment and configure SMTP:
+    ```php
+    $book_a_table->smtp = array(
+      'host' => 'smtp.gmail.com',
+      'username' => 'your-email@gmail.com',
+      'password' => 'your-app-password',
+      'port' => '587'
+    );
+    ```
+  </Step>
+  <Step title="Test the Form">
+    Submit a test reservation to ensure emails are being delivered correctly.
+  </Step>
+</Steps>
+
+## Contact Form
+
+General purpose contact form for customer inquiries.
+
+### HTML Structure
+
+```html index.html
+<section id="contact" class="contact section">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Contacto</h2>
+    <p><span>Necesitas ayuda?</span> <span class="description-title">Contactanos</span></p>
+  </div>
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="600">
+      <div class="row gy-4">
+        <div class="col-md-6">
+          <input type="text" name="name" class="form-control" placeholder="Nombre" required="">
+        </div>
+
+        <div class="col-md-6">
+          <input type="email" class="form-control" name="email" placeholder="Email" required="">
+        </div>
+
+        <div class="col-md-12">
+          <input type="text" class="form-control" name="subject" placeholder="Asunto" required="">
+        </div>
+
+        <div class="col-md-12">
+          <textarea class="form-control" name="message" rows="6" placeholder="Mensaje" required=""></textarea>
+        </div>
+
+        <div class="col-md-12 text-center">
+          <div class="loading">Cargando</div>
+          <div class="error-message"></div>
+          <div class="sent-message">Tu mensaje ha sido enviado. ¡Gracias!</div>
+
+          <button type="submit">Enviar mensaje</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+```
+
+### Form Fields
+
+<ParamField path="name" type="text" required>
+  Sender's name
+</ParamField>
+
+<ParamField path="email" type="email" required>
+  Sender's email address for reply
+</ParamField>
+
+<ParamField path="subject" type="text" required>
+  Subject line for the message
+</ParamField>
+
+<ParamField path="message" type="textarea" required>
+  Message content (minimum 10 characters)
+</ParamField>
+
+### PHP Backend
+
+```php forms/contact.php
+<?php
+  /**
+  * Requires the "PHP Email Form" library
+  * The "PHP Email Form" library is available only in the pro version of the template
+  * The library should be uploaded to: vendor/php-email-form/php-email-form.php
+  * For more info and help: https://bootstrapmade.com/php-email-form/
+  */
+
+  // Replace contact@example.com with your real receiving email address
+  $receiving_email_address = 'contact@example.com';
+
+  if( file_exists($php_email_form = '../assets/vendor/php-email-form/php-email-form.php' )) {
+    include( $php_email_form );
+  } else {
+    die( 'Unable to load the "PHP Email Form" Library!');
+  }
+
+  $contact = new PHP_Email_Form;
+  $contact->ajax = true;
+  
+  $contact->to = $receiving_email_address;
+  $contact->from_name = $_POST['name'];
+  $contact->from_email = $_POST['email'];
+  $contact->subject = $_POST['subject'];
+
+  // Uncomment below code if you want to use SMTP to send emails. You need to enter your correct SMTP credentials
+  /*
+  $contact->smtp = array(
+    'host' => 'example.com',
+    'username' => 'example',
+    'password' => 'pass',
+    'port' => '587'
+  );
+  */
+
+  $contact->add_message( $_POST['name'], 'From');
+  $contact->add_message( $_POST['email'], 'Email');
+  $contact->add_message( $_POST['message'], 'Message', 10);
+
+  echo $contact->send();
+?>
+```
+
+## PHP Email Form Library
+
+Both forms use the PHP Email Form library for secure email processing.
+
+### Key Features
+
+<AccordionGroup>
+  <Accordion title="AJAX Support">
+    Forms submit asynchronously without page reload when `ajax = true`
+  </Accordion>
+  <Accordion title="Validation">
+    Server-side validation with customizable field requirements
+  </Accordion>
+  <Accordion title="SMTP Support">
+    Optional SMTP configuration for reliable email delivery
+  </Accordion>
+  <Accordion title="Security">
+    Built-in protection against spam and injection attacks
+  </Accordion>
+</AccordionGroup>
+
+### Library Methods
+
+<Tabs>
+  <Tab title="Initialization">
+    ```php
+    $form = new PHP_Email_Form;
+    $form->ajax = true;  // Enable AJAX mode
+    $form->to = 'recipient@example.com';
+    $form->from_name = $_POST['name'];
+    $form->from_email = $_POST['email'];
+    $form->subject = 'Contact Form Submission';
+    ```
+  </Tab>
+  <Tab title="Add Messages">
+    ```php
+    // Basic field
+    $form->add_message( $_POST['name'], 'Name');
+    
+    // Field with minimum length (10 characters)
+    $form->add_message( $_POST['message'], 'Message', 10);
+    
+    // Field with exact length (4 characters)
+    $form->add_message( $_POST['phone'], 'Phone', 4);
+    ```
+  </Tab>
+  <Tab title="SMTP Config">
+    ```php
+    $form->smtp = array(
+      'host' => 'smtp.gmail.com',
+      'username' => 'your-email@gmail.com',
+      'password' => 'your-app-password',
+      'port' => '587'
+    );
+    ```
+  </Tab>
+  <Tab title="Send">
+    ```php
+    echo $form->send();
+    ```
+  </Tab>
+</Tabs>
+
+## Form Validation
+
+HTML5 validation is used on the frontend, with PHP validation on the backend.
+
+### Frontend Validation
+
+```html
+<!-- Required field -->
+<input type="text" name="name" required>
+
+<!-- Email validation -->
+<input type="email" name="email" required>
+
+<!-- Number validation -->
+<input type="number" name="people" min="1" max="20" required>
+
+<!-- Date validation -->
+<input type="date" name="date" required>
+```
+
+### Custom Validation
+
+Add custom validation with JavaScript:
+
+```javascript
+const form = document.querySelector('.php-email-form');
+
+form.addEventListener('submit', function(e) {
+  const people = document.getElementById('people').value;
+  
+  if (people > 20) {
+    e.preventDefault();
+    alert('Maximum party size is 20 people. Please call for larger groups.');
+  }
+  
+  const date = new Date(document.getElementById('date').value);
+  const today = new Date();
+  
+  if (date < today) {
+    e.preventDefault();
+    alert('Please select a future date.');
+  }
+});
+```
+
+## Error Messages
+
+Forms display three types of messages:
+
+<CodeGroup>
+```html Loading State
+<div class="loading">Cargando</div>
+```
+
+```html Error Message
+<div class="error-message">An error occurred. Please try again.</div>
+```
+
+```html Success Message
+<div class="sent-message">Your message has been sent. Thank you!</div>
+```
+</CodeGroup>
+
+### Customizing Messages
+
+Edit the message text directly in the HTML:
+
+```html
+<div class="sent-message">Custom success message here!</div>
+```
+
+### Styling Messages
+
+Messages are styled in `assets/css/main.css`:
+
+```css
+.php-email-form .loading {
+  display: none;
+  background: #fff;
+  text-align: center;
+  padding: 15px;
+}
+
+.php-email-form .error-message {
+  display: none;
+  color: #fff;
+  background: #df1529;
+  text-align: center;
+  padding: 15px;
+}
+
+.php-email-form .sent-message {
+  display: none;
+  color: #fff;
+  background: #059652;
+  text-align: center;
+  padding: 15px;
+}
+```
+
+## AJAX Submission
+
+Forms submit via AJAX when the PHP Email Form library is properly configured.
+
+### How It Works
+
+<Steps>
+  <Step title="User Submits Form">
+    User clicks submit button
+  </Step>
+  <Step title="Loading State">
+    `.loading` div becomes visible
+  </Step>
+  <Step title="AJAX Request">
+    Form data sent to PHP backend via AJAX
+  </Step>
+  <Step title="Response">
+    PHP returns success or error message
+  </Step>
+  <Step title="Display Result">
+    Success message or error displayed without page reload
+  </Step>
+</Steps>
+
+### Non-AJAX Fallback
+
+If AJAX is disabled, forms will submit normally:
+
+```php
+$form->ajax = false;  // Disable AJAX mode
+```
+
+## SMTP Configuration
+
+For reliable email delivery, configure SMTP settings.
+
+### Gmail SMTP Example
+
+<Warning>
+  Gmail requires an "App Password" instead of your regular password. Generate one in your Google Account settings.
+</Warning>
+
+```php
+$form->smtp = array(
+  'host' => 'smtp.gmail.com',
+  'username' => 'your-email@gmail.com',
+  'password' => 'your-16-char-app-password',
+  'port' => '587'
+);
+```
+
+### Other SMTP Providers
+
+<Tabs>
+  <Tab title="SendGrid">
+    ```php
+    $form->smtp = array(
+      'host' => 'smtp.sendgrid.net',
+      'username' => 'apikey',
+      'password' => 'your-sendgrid-api-key',
+      'port' => '587'
+    );
+    ```
+  </Tab>
+  <Tab title="Mailgun">
+    ```php
+    $form->smtp = array(
+      'host' => 'smtp.mailgun.org',
+      'username' => 'your-mailgun-smtp-username',
+      'password' => 'your-mailgun-smtp-password',
+      'port' => '587'
+    );
+    ```
+  </Tab>
+  <Tab title="AWS SES">
+    ```php
+    $form->smtp = array(
+      'host' => 'email-smtp.us-east-1.amazonaws.com',
+      'username' => 'your-aws-smtp-username',
+      'password' => 'your-aws-smtp-password',
+      'port' => '587'
+    );
+    ```
+  </Tab>
+</Tabs>
+
+## Security Considerations
+
+<Warning>
+  **Email Address Protection**: Never expose your actual email address in frontend JavaScript or HTML.
+</Warning>
+
+<AccordionGroup>
+  <Accordion title="Server-Side Validation">
+    Always validate data on the server, not just in JavaScript:
+    ```php
+    if (empty($_POST['email']) || !filter_var($_POST['email'], FILTER_VALIDATE_EMAIL)) {
+      die('Invalid email address');
+    }
+    ```
+  </Accordion>
+  <Accordion title="Sanitize Input">
+    The PHP Email Form library sanitizes input automatically, but you can add extra protection:
+    ```php
+    $name = htmlspecialchars($_POST['name']);
+    $message = strip_tags($_POST['message']);
+    ```
+  </Accordion>
+  <Accordion title="Rate Limiting">
+    Consider adding rate limiting to prevent spam:
+    ```php
+    // Limit to 3 submissions per IP per hour
+    ```
+  </Accordion>
+  <Accordion title="CAPTCHA">
+    Add reCAPTCHA for additional spam protection:
+    ```html
+    <div class="g-recaptcha" data-sitekey="your-site-key"></div>
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Form Not Submitting">
+    **Possible causes:**
+    - PHP Email Form library not installed
+    - Incorrect file path in PHP
+    - JavaScript errors in browser console
+    
+    **Solution:** Check browser console for errors and verify library path
+  </Accordion>
+  <Accordion title="Emails Not Sending">
+    **Possible causes:**
+    - Incorrect email address
+    - Server doesn't support mail() function
+    - SMTP credentials incorrect
+    
+    **Solution:** Configure SMTP settings or contact hosting provider
+  </Accordion>
+  <Accordion title="Success Message Not Showing">
+    **Possible causes:**
+    - CSS hiding the message
+    - JavaScript not loaded
+    
+    **Solution:** Check CSS and ensure main.js is loaded
+  </Accordion>
+  <Accordion title="Date/Time Picker Not Working">
+    **Possible causes:**
+    - Old browser not supporting HTML5 input types
+    
+    **Solution:** Add a polyfill or use a JavaScript date picker library
+  </Accordion>
+</AccordionGroup>
+
+## Extending the Forms
+
+### Adding Custom Fields
+
+<Steps>
+  <Step title="Add HTML Input">
+    ```html
+    <div class="col-md-6">
+      <input type="text" name="company" class="form-control" placeholder="Company Name">
+    </div>
+    ```
+  </Step>
+  <Step title="Update PHP Handler">
+    ```php
+    $form->add_message( $_POST['company'], 'Company');
+    ```
+  </Step>
+  <Step title="Test">
+    Submit the form and verify the new field appears in the email
+  </Step>
+</Steps>
+
+### Creating a Custom Form
+
+```html
+<form action="forms/custom-form.php" method="post" class="php-email-form">
+  <div class="row gy-4">
+    <!-- Your custom fields -->
+  </div>
+  
+  <div class="text-center mt-3">
+    <div class="loading">Loading...</div>
+    <div class="error-message"></div>
+    <div class="sent-message">Thank you!</div>
+    <button type="submit">Submit</button>
+  </div>
+</form>
+```
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Navigation" icon="bars" href="/components/navigation">
+    Configure header and navigation
+  </Card>
+  <Card title="Sections" icon="layer-group" href="/components/sections">
+    Customize page sections
+  </Card>
+</CardGroup>

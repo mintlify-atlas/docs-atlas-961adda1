@@ -1,0 +1,408 @@
+---
+title: Getting Started
+description: Installation and setup guide for the BaresEficientes template
+---
+
+## Installation
+
+Get your BaresEficientes website up and running in minutes with these simple steps.
+
+<Steps>
+  <Step title="Clone or Download the Repository">
+    Download the source code to your local machine:
+    
+    ```bash
+    git clone <repository-url>
+    cd BaresEficientes
+    ```
+    
+    Or download the ZIP file and extract it to your desired location.
+  </Step>
+
+  <Step title="Set Up a Web Server">
+    BaresEficientes requires a web server with PHP support for the contact and reservation forms to work properly.
+    
+    **Option 1: Local Development with PHP's Built-in Server**
+    
+    ```bash
+    php -S localhost:8000
+    ```
+    
+    Then open `http://localhost:8000` in your browser.
+    
+    **Option 2: XAMPP/WAMP/MAMP**
+    
+    1. Install XAMPP, WAMP, or MAMP
+    2. Copy the BaresEficientes folder to your web server directory:
+       - XAMPP: `C:\xampp\htdocs\BaresEficientes` (Windows) or `/Applications/XAMPP/htdocs/BaresEficientes` (Mac)
+       - WAMP: `C:\wamp\www\BaresEficientes`
+       - MAMP: `/Applications/MAMP/htdocs/BaresEficientes`
+    3. Start your web server
+    4. Open `http://localhost/BaresEficientes` in your browser
+    
+    **Option 3: Production Server**
+    
+    Upload all files to your web hosting via FTP/SFTP or your hosting control panel's file manager.
+    
+    <Info>
+    Make sure your hosting supports PHP 7.0 or higher for the form functionality to work.
+    </Info>
+  </Step>
+
+  <Step title="Configure PHP Forms">
+    Set up the email functionality for your contact and reservation forms.
+    
+    See the [Configure PHP Forms](#configure-php-forms) section below for detailed instructions.
+  </Step>
+
+  <Step title="Customize Your Content">
+    Edit `index.html` to add your own content, images, menu items, and branding.
+    
+    See the [File Structure](#file-structure) section to understand where everything is located.
+  </Step>
+</Steps>
+
+## File Structure
+
+Understanding the file structure will help you customize the template efficiently:
+
+```
+BaresEficientes/
+├── index.html              # Main HTML file - all content is here
+├── forms/                  # PHP form processing scripts
+│   ├── book-a-table.php   # Table reservation handler
+│   ├── contact.php        # Contact form handler
+│   └── Readme.txt         # Form setup instructions
+├── assets/
+│   ├── css/
+│   │   ├── main.css       # Main stylesheet
+│   │   └── paleta_colores.css  # Color palette
+│   ├── js/
+│   │   └── main.js        # Custom JavaScript functionality
+│   ├── img/               # All images
+│   │   ├── menu/          # Menu item photos
+│   │   ├── gallery/       # Gallery images
+│   │   ├── chefs/         # Staff photos
+│   │   └── testimonials/  # Customer photos
+│   └── vendor/            # Third-party libraries
+│       ├── bootstrap/     # Bootstrap framework
+│       ├── aos/           # Animate on Scroll
+│       ├── glightbox/     # Lightbox library
+│       ├── swiper/        # Slider/carousel
+│       ├── purecounter/   # Counter animations
+│       ├── bootstrap-icons/  # Icon set
+│       └── php-email-form/   # Email handling library
+```
+
+<Note>
+All content sections (menu, events, gallery, testimonials, etc.) are in the single `index.html` file. This makes it easy to find and edit content without navigating multiple files.
+</Note>
+
+## Configure PHP Forms
+
+The template includes two PHP forms that need configuration to receive emails:
+
+### 1. Update Receiving Email Address
+
+Both `forms/book-a-table.php` and `forms/contact.php` need to be configured with your email address.
+
+**In `forms/book-a-table.php`:**
+
+```php
+// Replace contact@example.com with your real receiving email address
+$receiving_email_address = 'contact@example.com';
+```
+
+**In `forms/contact.php`:**
+
+```php
+// Replace contact@example.com with your real receiving email address
+$receiving_email_address = 'contact@example.com';
+```
+
+<Warning>
+Replace `contact@example.com` with your actual email address where you want to receive reservations and contact inquiries.
+</Warning>
+
+### 2. Install PHP Email Form Library
+
+The forms require the "PHP Email Form" library to function. This library is included in the pro version of the template.
+
+**File location:** `assets/vendor/php-email-form/php-email-form.php`
+
+The forms check for this library:
+
+```php
+if( file_exists($php_email_form = '../assets/vendor/php-email-form/php-email-form.php' )) {
+  include( $php_email_form );
+} else {
+  die( 'Unable to load the "PHP Email Form" Library!');
+}
+```
+
+<Info>
+If you don't have the pro version, you can implement your own email handling using PHP's `mail()` function or a library like PHPMailer.
+</Info>
+
+### 3. Configure SMTP (Optional but Recommended)
+
+For more reliable email delivery, configure SMTP settings in both form files:
+
+**In `forms/book-a-table.php`:**
+
+```php
+$book_a_table->smtp = array(
+  'host' => 'smtp.example.com',
+  'username' => 'your-email@example.com',
+  'password' => 'your-password',
+  'port' => '587'
+);
+```
+
+**In `forms/contact.php`:**
+
+```php
+$contact->smtp = array(
+  'host' => 'smtp.example.com',
+  'username' => 'your-email@example.com',
+  'password' => 'your-password',
+  'port' => '587'
+);
+```
+
+Uncomment these sections and replace with your SMTP credentials.
+
+<Note>
+Popular SMTP providers include SendGrid, Mailgun, Amazon SES, and your hosting provider's SMTP server.
+</Note>
+
+### How the Forms Work
+
+**Table Reservation Form** (`forms/book-a-table.php`):
+
+```php
+$book_a_table = new PHP_Email_Form;
+$book_a_table->ajax = true;
+
+$book_a_table->to = $receiving_email_address;
+$book_a_table->from_name = $_POST['name'];
+$book_a_table->from_email = $_POST['email'];
+$book_a_table->subject = "New table booking request from the website";
+
+$book_a_table->add_message( $_POST['name'], 'Name');
+$book_a_table->add_message( $_POST['email'], 'Email');
+$book_a_table->add_message( $_POST['phone'], 'Phone', 4);
+$book_a_table->add_message( $_POST['date'], 'Date', 4);
+$book_a_table->add_message( $_POST['time'], 'Time', 4);
+$book_a_table->add_message( $_POST['people'], '# of people', 1);
+$book_a_table->add_message( $_POST['message'], 'Message');
+
+echo $book_a_table->send();
+```
+
+**Contact Form** (`forms/contact.php`):
+
+```php
+$contact = new PHP_Email_Form;
+$contact->ajax = true;
+
+$contact->to = $receiving_email_address;
+$contact->from_name = $_POST['name'];
+$contact->from_email = $_POST['email'];
+$contact->subject = $_POST['subject'];
+
+$contact->add_message( $_POST['name'], 'From');
+$contact->add_message( $_POST['email'], 'Email');
+$contact->add_message( $_POST['message'], 'Message', 10);
+
+echo $contact->send();
+```
+
+## Customizing Your Site
+
+### Changing Colors
+
+The entire color scheme can be changed by modifying CSS variables in `assets/css/main.css`:
+
+```css
+:root { 
+  --background-color: #ffffff;
+  --default-color: #212529;
+  --heading-color: #37373f;
+  --accent-color: #ce1212;  /* Main brand color - change this! */
+  --surface-color: #ffffff;
+  --contrast-color: #ffffff;
+}
+```
+
+### Updating Site Name and Logo
+
+In `index.html`, find the header section:
+
+```html
+<a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+  <!-- Uncomment the line below if you also wish to use an image logo -->
+  <!-- <img src="assets/img/logo.png" alt=""> -->
+  <h1 class="sitename">BaresEficientes</h1>
+  <span>.</span>
+</a>
+```
+
+To use an image logo, uncomment the `<img>` tag and add your logo file to `assets/img/`.
+
+### Adding Menu Items
+
+Menu items are in the `#menu` section of `index.html`. Here's the structure for a cocktail:
+
+```html
+<div class="col-lg-4 menu-item">
+  <a href="assets/img/menu/menu-item-11.png" class="glightbox">
+    <img src="assets/img/menu/menu-item-11.png" class="menu-img img-fluid" alt="">
+  </a>
+  <h3>_</h3>
+  <h4>CAIPIRINHA</h4>
+  <p class="ingredients">
+    Cachaça, lima y azúcar.
+  </p>
+  <p class="price">
+    $20.000
+  </p>
+</div>
+```
+
+Simply duplicate this structure and modify the content, image path, and price.
+
+### Adding Gallery Images
+
+In the `#gallery` section, add new slides to the Swiper wrapper:
+
+```html
+<div class="swiper-slide">
+  <a class="glightbox" data-gallery="images-gallery" href="assets/img/gallery/your-image.jpg">
+    <img src="assets/img/gallery/your-image.jpg" class="img-fluid" alt="">
+  </a>
+</div>
+```
+
+### Updating Contact Information
+
+Update your business information in multiple locations:
+
+1. **Contact section** (around line 1060-1096 in `index.html`)
+2. **Footer** (around line 1136-1184 in `index.html`)
+3. **About section phone number** (around line 132 in `index.html`)
+
+```html
+<div class="info-item d-flex align-items-center">
+  <i class="icon bi bi-geo-alt flex-shrink-0"></i>
+  <div>
+    <h3>Dirección</h3>
+    <p>Your Address Here</p>
+  </div>
+</div>
+```
+
+### Embedding Your Google Map
+
+Replace the Google Maps iframe in the contact section:
+
+```html
+<iframe style="width: 100%; height: 400px; border:0;" 
+        src="YOUR_GOOGLE_MAPS_EMBED_URL" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+```
+
+<Accordion title="How to get your Google Maps embed URL">
+  1. Go to [Google Maps](https://www.google.com/maps)
+  2. Search for your business address
+  3. Click the "Share" button
+  4. Select "Embed a map"
+  5. Copy the iframe code
+  6. Extract the URL from the `src` attribute
+</Accordion>
+
+## Adding Analytics
+
+The template includes Microsoft Clarity by default. To use your own tracking:
+
+```html
+<script type="text/javascript">
+  (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+  })(window, document, "clarity", "script", "sthw7rqoey");
+</script>
+```
+
+Replace `sthw7rqoey` with your Clarity project ID, or replace this entire script with Google Analytics, Plausible, or your preferred analytics solution.
+
+## Testing Your Site
+
+Before going live, test these features:
+
+<Steps>
+  <Step title="Navigation">
+    Click all navigation links to ensure smooth scrolling works
+  </Step>
+  
+  <Step title="Responsive Design">
+    Test on different screen sizes (mobile, tablet, desktop)
+  </Step>
+  
+  <Step title="Forms">
+    Submit test reservations and contact messages to verify email delivery
+  </Step>
+  
+  <Step title="Images">
+    Verify all images load correctly, especially in the gallery and menu
+  </Step>
+  
+  <Step title="Cross-Browser">
+    Test in Chrome, Firefox, Safari, and Edge
+  </Step>
+</Steps>
+
+## Common Issues
+
+<Accordion title="Forms not sending emails">
+  **Possible solutions:**
+  
+  1. Verify PHP is installed and running on your server
+  2. Check that you've configured the receiving email address
+  3. Ensure the PHP Email Form library is installed
+  4. Configure SMTP settings if the default mail() function doesn't work
+  5. Check your server's PHP error logs
+</Accordion>
+
+<Accordion title="Images not displaying">
+  **Check:**
+  
+  1. Image file paths are correct (case-sensitive on Linux servers)
+  2. Images are uploaded to the correct directories
+  3. File permissions allow the web server to read images
+</Accordion>
+
+<Accordion title="Navigation not working">
+  **Verify:**
+  
+  1. JavaScript files are loading (check browser console)
+  2. Section IDs in HTML match the href values in navigation links
+  3. No JavaScript errors in the browser console
+</Accordion>
+
+## Next Steps
+
+Now that your site is set up, explore the guides to customize specific sections:
+
+- [Menu System](/features/menu-system) - Customize your food and cocktail menu
+- [Events](/features/events) - Add and manage special events
+- [Gallery](/features/gallery) - Showcase your venue and drinks
+- [Forms](/components/forms) - Advanced form customization
+
+<Info>
+Refer to the [Customization](/customization/styling) section for detailed styling and content updates.
+</Info>

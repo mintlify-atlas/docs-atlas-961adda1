@@ -1,0 +1,316 @@
+---
+title: 'Events System'
+description: 'Manage and display events using the Swiper carousel'
+icon: 'calendar-days'
+---
+
+The BaresEficientes template features a dynamic events carousel that showcases special events, themed nights, and activities using the Swiper library for smooth transitions and responsive behavior.
+
+## Events Carousel
+
+The events section uses Swiper.js to create an engaging, auto-playing slideshow of upcoming events.
+
+### Swiper Configuration
+
+```html index.html
+<script type="application/json" class="swiper-config">
+{
+  "loop": true,
+  "speed": 600,
+  "autoplay": {
+    "delay": 5000
+  },
+  "slidesPerView": "auto",
+  "pagination": {
+    "el": ".swiper-pagination",
+    "type": "bullets",
+    "clickable": true
+  },
+  "breakpoints": {
+    "320": {
+      "slidesPerView": 1,
+      "spaceBetween": 40
+    },
+    "1200": {
+      "slidesPerView": 3,
+      "spaceBetween": 1
+    }
+  }
+}
+</script>
+```
+
+### Configuration Options
+
+<AccordionGroup>
+  <Accordion title="Basic Settings">
+    - **loop**: `true` - Enables continuous loop mode
+    - **speed**: `600` - Transition speed in milliseconds
+    - **autoplay.delay**: `5000` - 5 seconds between slides
+    - **slidesPerView**: `"auto"` - Automatic slide width
+  </Accordion>
+
+  <Accordion title="Pagination">
+    - **el**: `.swiper-pagination` - Pagination container selector
+    - **type**: `"bullets"` - Bullet-style pagination
+    - **clickable**: `true` - Allows clicking bullets to navigate
+  </Accordion>
+
+  <Accordion title="Responsive Breakpoints">
+    - **320px**: Shows 1 slide on mobile devices
+    - **1200px**: Shows 3 slides on desktop screens
+  </Accordion>
+</AccordionGroup>
+
+## Event Card Structure
+
+Each event card displays a background image, title, price, and description:
+
+```html index.html
+<div class="swiper-slide event-item d-flex flex-column justify-content-end" 
+     style="background-image: url(assets/img/caption_1.jpg)">
+  <h3>Cata de Cócteles Artesanales</h3>
+  <div class="price align-self-start">$40,000</div>
+  <p class="description">
+    Sesión de degustación de cócteles exclusivos del bar, guiada por el bartender
+  </p>
+</div>
+```
+
+## Real Event Examples
+
+Here are the actual events from the template:
+
+<Tabs>
+  <Tab title="Cata de Cócteles">
+    ### Artisan Cocktail Tasting - $40,000
+    
+    ```html
+    <div class="swiper-slide event-item d-flex flex-column justify-content-end" 
+         style="background-image: url(assets/img/caption_1.jpg)">
+      <h3>Cata de Cócteles Artesanales</h3>
+      <div class="price align-self-start">$40,000</div>
+      <p class="description">
+        Sesión de degustación de cócteles exclusivos del bar, guiada por el bartender
+      </p>
+    </div>
+    ```
+    
+    Guided tasting session featuring exclusive cocktails from expert bartenders.
+  </Tab>
+  
+  <Tab title="Trivia Nights">
+    ### Trivia Nights - $25,000
+    
+    ```html
+    <div class="swiper-slide event-item d-flex flex-column justify-content-end" 
+         style="background-image: url(assets/img/caption_2.jpg)">
+      <h3>Noches de Trivia</h3>
+      <div class="price align-self-start">$25,000</div>
+      <p class="description">
+        Competencia de trivia entre los asistentes, en equipos o individual, 
+        con premios sencillos (descuentos en bebidas o entradas gratis)
+      </p>
+    </div>
+    ```
+    
+    Team or individual trivia competitions with prizes like drink discounts and free entries.
+  </Tab>
+  
+  <Tab title="Happy Hour">
+    ### After Office / Themed Happy Hour - $25,000
+    
+    ```html
+    <div class="swiper-slide event-item d-flex flex-column justify-content-end" 
+         style="background-image: url(assets/img/caption_3.jpg)">
+      <h3>After Office / Happy Hour Temático</h3>
+      <div class="price align-self-start">$25,000</div>
+      <p class="description">
+        Horario especial para quienes salen del trabajo. Ambiente temático 
+        (por ejemplo, años 80 o música tropical) con promociones en bebidas y snacks.
+      </p>
+    </div>
+    ```
+    
+    Special hours for after-work crowds with themed atmospheres and drink promotions.
+  </Tab>
+  
+  <Tab title="Live Music">
+    ### Live Music Night - $20,000
+    
+    ```html
+    <div class="swiper-slide event-item d-flex flex-column justify-content-end" 
+         style="background-image: url(assets/img/caption_4.jpg)">
+      <h3>Noche de Música en Vivo</h3>
+      <div class="price align-self-start">$20,000</div>
+      <p class="description">
+        Concierto de una bandas locales o DJ para amenizar la noche
+      </p>
+    </div>
+    ```
+    
+    Live concerts featuring local bands or DJs to liven up the evening.
+  </Tab>
+</Tabs>
+
+## Complete Events Section
+
+```html index.html
+<section id="events" class="events section">
+  <div class="container-fluid" data-aos="fade-up" data-aos-delay="100">
+    <div class="swiper init-swiper">
+      <script type="application/json" class="swiper-config">
+      {
+        "loop": true,
+        "speed": 600,
+        "autoplay": {
+          "delay": 5000
+        },
+        "slidesPerView": "auto",
+        "pagination": {
+          "el": ".swiper-pagination",
+          "type": "bullets",
+          "clickable": true
+        },
+        "breakpoints": {
+          "320": {
+            "slidesPerView": 1,
+            "spaceBetween": 40
+          },
+          "1200": {
+            "slidesPerView": 3,
+            "spaceBetween": 1
+          }
+        }
+      }
+      </script>
+      <div class="swiper-wrapper">
+        <!-- Event items go here -->
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+```
+
+## Adding New Events
+
+<Steps>
+  <Step title="Prepare Event Image">
+    Add your event background image to `assets/img/` directory. Recommended size: 1200x800px for best results.
+  </Step>
+  
+  <Step title="Create Event Slide">
+    Use this template inside the `swiper-wrapper` div:
+    ```html
+    <div class="swiper-slide event-item d-flex flex-column justify-content-end" 
+         style="background-image: url(assets/img/your-event.jpg)">
+      <h3>Event Title</h3>
+      <div class="price align-self-start">$XX,XXX</div>
+      <p class="description">
+        Event description goes here
+      </p>
+    </div>
+    ```
+  </Step>
+  
+  <Step title="Add to Swiper Wrapper">
+    Insert your new event slide into the `<div class="swiper-wrapper">` container.
+  </Step>
+  
+  <Step title="Test Responsiveness">
+    View the events carousel on different screen sizes to ensure proper display.
+  </Step>
+</Steps>
+
+## Pricing Display
+
+Event prices use a special class for consistent styling:
+
+<CodeGroup>
+```html Standard Price
+<div class="price align-self-start">$25,000</div>
+```
+
+```html Premium Price
+<div class="price align-self-start">$40,000</div>
+```
+
+```html Budget Price
+<div class="price align-self-start">$20,000</div>
+```
+</CodeGroup>
+
+<Note>
+The `align-self-start` class positions the price at the top-left of the event card.
+</Note>
+
+## Customization Options
+
+<CardGroup cols={2}>
+  <Card title="Adjust Autoplay Speed" icon="clock">
+    Change the `"delay"` value in the Swiper config (5000 = 5 seconds).
+  </Card>
+  
+  <Card title="Modify Slides Per View" icon="grid">
+    Update the `"slidesPerView"` values in breakpoints for different layouts.
+  </Card>
+  
+  <Card title="Change Background Images" icon="image">
+    Replace event images in the `background-image: url()` inline styles.
+  </Card>
+  
+  <Card title="Disable Loop" icon="arrows-rotate">
+    Set `"loop": false` to prevent continuous looping.
+  </Card>
+</CardGroup>
+
+## Event Card Styling
+
+The event cards use flexbox for vertical alignment:
+
+```css
+.event-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+```
+
+This ensures the title, price, and description appear at the bottom of the background image.
+
+## Responsive Behavior
+
+<Accordion title="Mobile (320px+)">
+  - Shows 1 event at a time
+  - 40px spacing between slides
+  - Full-width cards
+</Accordion>
+
+<Accordion title="Desktop (1200px+)">
+  - Shows 3 events simultaneously
+  - 1px spacing between slides
+  - Creates a gallery-like view
+</Accordion>
+
+## Navigation Controls
+
+The carousel includes bullet pagination:
+
+```html
+<div class="swiper-pagination"></div>
+```
+
+Users can click bullets to jump to specific events, or let the autoplay handle navigation.
+
+<Tip>
+To pause autoplay on hover, add `"pauseOnMouseEnter": true` to the autoplay configuration.
+</Tip>
+
+## Section Location
+
+The events section is located at **lines 775-846** in `index.html` with the ID `#events`.
+
+## JavaScript Initialization
+
+Swiper is initialized automatically by the template's main JavaScript file, which reads the JSON configuration embedded in the HTML.

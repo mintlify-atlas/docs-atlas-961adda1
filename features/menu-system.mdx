@@ -1,0 +1,276 @@
+---
+title: 'Menu System'
+description: 'Learn how to manage and customize the tabbed menu system'
+icon: 'utensils'
+---
+
+The BaresEficientes template features a sophisticated tabbed menu system that allows you to organize your offerings into categories. The menu uses Bootstrap's tab component with custom styling for an elegant presentation.
+
+## Menu Structure
+
+The menu is organized into four main categories:
+
+- **Cocteles** (Cocktails) - Signature drinks and mixed beverages
+- **Desayunos** (Breakfast) - Morning meal options
+- **Almuerzo** (Lunch) - Midday dining selections
+- **Cenas** (Dinner) - Evening menu items
+
+## Tab Navigation
+
+The menu uses Bootstrap's tab navigation system to switch between categories:
+
+```html index.html
+<ul class="nav nav-tabs d-flex justify-content-center" data-aos="fade-up" data-aos-delay="100">
+  <li class="nav-item">
+    <a class="nav-link active show" data-bs-toggle="tab" data-bs-target="#menu-starters">
+      <h4>Cocteles</h4>
+    </a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" data-bs-toggle="tab" data-bs-target="#menu-breakfast">
+      <h4>Desayunos</h4>
+    </a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" data-bs-toggle="tab" data-bs-target="#menu-lunch">
+      <h4>Almuerzo</h4>
+    </a>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" data-bs-toggle="tab" data-bs-target="#menu-dinner">
+      <h4>Cenas</h4>
+    </a>
+  </li>
+</ul>
+```
+
+## Menu Item Structure
+
+Each menu item follows a consistent structure with image, title, description, and pricing:
+
+<CodeGroup>
+```html Complete Menu Item
+<div class="col-lg-4 menu-item">
+  <a href="assets/img/menu/menu-item-11.png" class="glightbox">
+    <img src="assets/img/menu/menu-item-11.png" class="menu-img img-fluid" alt="">
+  </a>
+  <h3>_</h3>
+  <h4>CAIPIRINHA</h4>
+  <p class="ingredients">
+    Cachaça, lima y azúcar.
+  </p>
+  <p class="price">
+    $20.000
+  </p>
+</div>
+```
+
+```html With Different Item
+<div class="col-lg-4 menu-item">
+  <a href="assets/img/menu/menu-item-55.jpg" class="glightbox">
+    <img src="assets/img/menu/menu-item-55.jpg" class="menu-img img-fluid" alt="">
+  </a>
+  <h3>_</h3>
+  <h4>MOJITO</h4>
+  <p class="ingredients">
+    Ron blanco, menta fresca, lima, azúcar y agua con gas.
+  </p>
+  <p class="price">
+    $25.000
+  </p>
+</div>
+```
+</CodeGroup>
+
+## Tab Content Container
+
+Each tab has its own content pane with a header and grid of menu items:
+
+```html index.html
+<div class="tab-pane fade active show" id="menu-starters">
+  <div class="tab-header text-center">
+    <p>Menu</p>
+    <h3>COCTELES</h3>
+  </div>
+
+  <div class="row gy-5">
+    <!-- Menu items go here -->
+  </div>
+</div>
+```
+
+## Real Menu Examples
+
+Here are actual menu items from the template:
+
+<Accordion title="Cocktails Menu Items">
+
+### CAIPIRINHA - $20.000
+```html
+<div class="col-lg-4 menu-item">
+  <a href="assets/img/menu/menu-item-11.png" class="glightbox">
+    <img src="assets/img/menu/menu-item-11.png" class="menu-img img-fluid" alt="">
+  </a>
+  <h3>_</h3>
+  <h4>CAIPIRINHA</h4>
+  <p class="ingredients">
+    Cachaça, lima y azúcar.
+  </p>
+  <p class="price">
+    $20.000
+  </p>
+</div>
+```
+
+### MARGARITA - $28.000
+```html
+<div class="col-lg-4 menu-item">
+  <a href="assets/img/menu/menu-item-44.jpg" class="glightbox">
+    <img src="assets/img/menu/menu-item-44.jpg" class="menu-img img-fluid" alt="">
+  </a>
+  <h3>_</h3>
+  <h4>MARGARITA</h4>
+  <p class="ingredients">
+    Tequila, triple sec, jugo de limón, sal
+  </p>
+  <p class="price">
+    $28.000
+  </p>
+</div>
+```
+
+### OLD FASHIONED - $30.000
+```html
+<div class="col-lg-4 menu-item">
+  <a href="assets/img/menu/menu-item-66.jpg" class="glightbox">
+    <img src="assets/img/menu/menu-item-66.jpg" class="menu-img img-fluid" alt="">
+  </a>
+  <h3>_</h3>
+  <h4>OLD FASHIONED</h4>
+  <p class="ingredients">
+    Whisky, azúcar, angostura, piel de naranja.
+  </p>
+  <p class="price">
+    $30.000
+  </p>
+</div>
+```
+
+</Accordion>
+
+## Adding New Menu Items
+
+<Steps>
+  <Step title="Prepare Your Image">
+    Add your menu item image to `assets/img/menu/` directory. Recommended size: 300x300px or larger.
+  </Step>
+  
+  <Step title="Copy Menu Item Template">
+    Use the following template for your new item:
+    ```html
+    <div class="col-lg-4 menu-item">
+      <a href="assets/img/menu/your-image.jpg" class="glightbox">
+        <img src="assets/img/menu/your-image.jpg" class="menu-img img-fluid" alt="">
+      </a>
+      <h3>_</h3>
+      <h4>ITEM NAME</h4>
+      <p class="ingredients">
+        Item description and ingredients
+      </p>
+      <p class="price">
+        $XX.XXX
+      </p>
+    </div>
+    ```
+  </Step>
+  
+  <Step title="Insert Into Tab">
+    Add your menu item inside the appropriate tab's `<div class="row gy-5">` container.
+  </Step>
+  
+  <Step title="Save and Test">
+    Save your changes and test the menu navigation to ensure everything displays correctly.
+  </Step>
+</Steps>
+
+## Pricing Format
+
+The template uses Colombian peso formatting:
+
+<CodeGroup>
+```html Low Price
+<p class="price">
+  $20.000
+</p>
+```
+
+```html Medium Price
+<p class="price">
+  $25.000
+</p>
+```
+
+```html High Price
+<p class="price">
+  $30.000
+</p>
+```
+</CodeGroup>
+
+<Note>
+Prices use period (.) as thousand separator following Colombian convention.
+</Note>
+
+## Lightbox Integration
+
+Menu images use GLightbox for full-screen viewing:
+
+```html
+<a href="assets/img/menu/menu-item-11.png" class="glightbox">
+  <img src="assets/img/menu/menu-item-11.png" class="menu-img img-fluid" alt="">
+</a>
+```
+
+The `glightbox` class automatically enables the lightbox functionality when users click on menu item images.
+
+## Customization Tips
+
+<CardGroup cols={2}>
+  <Card title="Change Tab Names" icon="pencil">
+    Edit the `<h4>` tags inside the nav items to change category names.
+  </Card>
+  
+  <Card title="Adjust Grid Layout" icon="grid">
+    Modify `col-lg-4` to `col-lg-3` for 4 columns or `col-lg-6` for 2 columns.
+  </Card>
+  
+  <Card title="Add New Categories" icon="plus">
+    Duplicate a nav item and tab pane, updating IDs and targets accordingly.
+  </Card>
+  
+  <Card title="Style Modifications" icon="palette">
+    Custom menu styling can be added in `assets/css/main.css`.
+  </Card>
+</CardGroup>
+
+## Animation Effects
+
+The menu uses AOS (Animate On Scroll) for entrance animations:
+
+```html
+<div class="container section-title" data-aos="fade-up">
+  <h2>Nuestro Menu</h2>
+  <p><span>Chequea</span> <span class="description-title">Nuestro menú </span></p>
+</div>
+```
+
+<Tip>
+Adjust `data-aos-delay` values to stagger animations for a more dynamic effect.
+</Tip>
+
+## Section Location
+
+The menu section is located at **lines 260-640** in `index.html` with the ID `#menu`.

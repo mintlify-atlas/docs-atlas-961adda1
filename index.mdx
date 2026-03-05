@@ -1,97 +1,176 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+mode: "custom"
 ---
 
-## Setting up
+<div className="relative min-h-[500px] py-20 bg-gradient-to-br from-[#1a1d27] via-[#0f1117] to-[#1a1d27] dark:bg-gradient-to-br dark:from-[#1a1d27] dark:via-[#0f1117] dark:to-[#1a1d27] bg-white">
+  <div className="max-w-6xl mx-auto px-6">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div className="lg:col-span-7">
+        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white dark:text-white mb-6">
+          Welcome to BaresEficientes Documentation
+        </h1>
+        <p className="text-lg sm:text-xl text-gray-300 dark:text-gray-300 mb-8 max-w-2xl">
+          Build an exceptional bar and restaurant website with our modern, responsive template. Learn how to customize menus, manage reservations, showcase events, and create an unforgettable digital experience for your customers.
+        </p>
+        <div className="flex flex-wrap gap-4">
+          <a 
+            href="/getting-started" 
+            className="inline-flex items-center px-6 py-3 rounded-lg bg-[#ce1212] text-white font-semibold hover:bg-[#b01010] transition-colors"
+          >
+            Get Started
+          </a>
+          <a 
+            href="/features/menu-system" 
+            className="inline-flex items-center px-6 py-3 rounded-lg border border-white/30 bg-white/10 text-white font-semibold hover:bg-white/20 transition-colors"
+          >
+            Explore Features
+          </a>
+        </div>
+      </div>
+      <div className="lg:col-span-5 flex justify-center">
+        <div className="w-full max-w-md">
+          <div className="relative">
+            <div className="absolute inset-0 bg-[#ce1212]/20 blur-3xl rounded-full"></div>
+            <div className="relative bg-gradient-to-br from-[#ce1212]/10 to-[#ce1212]/5 rounded-2xl p-8 border border-[#ce1212]/20">
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-lg bg-[#ce1212]/20 flex items-center justify-center">
+                    <svg className="w-6 h-6 text-[#ce1212]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div className="text-sm text-gray-400 dark:text-gray-400">Cocktail Menu</div>
+                    <div className="text-white dark:text-white font-semibold">6 Signature Drinks</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-lg bg-[#ce1212]/20 flex items-center justify-center">
+                    <svg className="w-6 h-6 text-[#ce1212]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div className="text-sm text-gray-400 dark:text-gray-400">Reservations</div>
+                    <div className="text-white dark:text-white font-semibold">Online Booking</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-lg bg-[#ce1212]/20 flex items-center justify-center">
+                    <svg className="w-6 h-6 text-[#ce1212]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div className="text-sm text-gray-400 dark:text-gray-400">Events</div>
+                    <div className="text-white dark:text-white font-semibold">4 Event Types</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
-Get your documentation site up and running in minutes.
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-4">Quick Start</h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">Get your bar website up and running in minutes</p>
+  
+  <Steps>
+    <Step title="Download the Template">
+      Clone or download the BaresEficientes template from the GitHub repository.
+      
+      ```bash
+      git clone https://github.com/AlekeyG11/Web.git
+      cd Web
+      ```
+    </Step>
+    
+    <Step title="Customize Your Content">
+      Edit the `index.html` file to update your bar's information, including name, location, and contact details.
+      
+      ```html
+      <h1 class="sitename">BaresEficientes</h1>
+      ```
+      
+      <Note>
+        The site name appears in the header navigation and throughout the site. Update it to match your bar's branding.
+      </Note>
+    </Step>
+    
+    <Step title="Configure PHP Forms">
+      Set up the reservation and contact forms by configuring the PHP email backend in the `forms/` directory.
+      
+      ```php
+      $receiving_email_address = 'contact@example.com';
+      ```
+    </Step>
+    
+    <Step title="Deploy Your Site">
+      Upload your files to a web hosting service that supports PHP and you're ready to go.
+      
+      <Accordion title="Recommended hosting providers">
+        - **Shared Hosting**: Bluehost, SiteGround, HostGator
+        - **VPS Hosting**: DigitalOcean, Linode, Vultr
+        - **Cloud Hosting**: AWS, Google Cloud, Azure
+      </Accordion>
+    </Step>
+  </Steps>
+</div>
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-4">Explore Features</h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">Discover what makes BaresEficientes perfect for your bar or restaurant</p>
+  
+  <CardGroup cols={2}>
+    <Card title="Menu System" icon="utensils" href="/features/menu-system">
+      Create beautiful cocktail menus with images, descriptions, and pricing
+    </Card>
+    <Card title="Reservation System" icon="calendar-check" href="/features/reservation-system">
+      Accept table reservations with an integrated PHP booking form
+    </Card>
+    <Card title="Events Showcase" icon="calendar-days" href="/features/events">
+      Promote special events with pricing and beautiful image carousels
+    </Card>
+    <Card title="Photo Gallery" icon="images" href="/features/gallery">
+      Display your venue with an elegant lightbox gallery
+    </Card>
+  </CardGroup>
+</div>
 
-## Make it yours
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white mb-4">Customize Your Site</h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">Make the template your own with these customization options</p>
+  
+  <CardGroup cols={3}>
+    <Card title="Styling" icon="palette" href="/customization/styling">
+      Update colors, fonts, and visual design
+    </Card>
+    <Card title="Content" icon="pen-to-square" href="/customization/content">
+      Modify text, images, and menu items
+    </Card>
+    <Card title="Configuration" icon="gear" href="/customization/configuration">
+      Configure site settings and integrations
+    </Card>
+  </CardGroup>
+</div>
 
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
-  </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
-  </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
-  </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
-  </Card>
-</Columns>
-
-## Create beautiful pages
-
-Everything you need to create world-class documentation.
-
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <div className="rounded-2xl bg-gradient-to-br from-[#ce1212] to-[#a00f0f] dark:from-[#ce1212] dark:to-[#a00f0f] p-8 sm:p-12">
+    <div className="max-w-3xl">
+      <h2 className="text-2xl sm:text-3xl font-bold text-white dark:text-white mb-4">Ready to build your bar website?</h2>
+      <p className="text-lg text-white/90 dark:text-white/90 mb-6">
+        Start customizing BaresEficientes today and create an exceptional online presence for your bar or restaurant.
+      </p>
+      <a 
+        href="/getting-started" 
+        className="inline-flex items-center px-6 py-3 rounded-lg bg-white text-[#ce1212] font-semibold hover:bg-gray-100 transition-colors"
+      >
+        Get Started Now
+      </a>
+    </div>
+  </div>
+</div>

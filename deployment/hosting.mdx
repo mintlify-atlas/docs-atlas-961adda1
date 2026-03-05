@@ -1,0 +1,897 @@
+---
+title: 'Hosting & Deployment'
+description: 'Deploy BaresEficientes to production hosting environments'
+---
+
+## Overview
+
+This guide covers deploying BaresEficientes to various hosting platforms, from shared hosting to cloud infrastructure. Choose the option that best fits your needs and technical expertise.
+
+## Hosting Options Comparison
+
+<CardGroup cols={3}>
+  <Card title="Shared Hosting" icon="server">
+    **Best for:** Small restaurants, beginners
+    
+    **Pros:** Easy setup, affordable, managed
+    
+    **Cost:** $3-10/month
+  </Card>
+  
+  <Card title="VPS Hosting" icon="network-wired">
+    **Best for:** Growing businesses, custom needs
+    
+    **Pros:** Full control, scalable, better performance
+    
+    **Cost:** $10-50/month
+  </Card>
+  
+  <Card title="Cloud Platforms" icon="cloud">
+    **Best for:** High traffic, enterprise
+    
+    **Pros:** Auto-scaling, global CDN, high availability
+    
+    **Cost:** Pay-as-you-go
+  </Card>
+</CardGroup>
+
+## Quick Deployment Guide
+
+<Steps>
+  <Step title="Prepare Your Files">
+    Ensure all configuration is complete from the [Setup Guide](/deployment/setup).
+  </Step>
+
+  <Step title="Choose Hosting Provider">
+    Select a provider based on your needs and budget.
+  </Step>
+
+  <Step title="Upload Files">
+    Use FTP, cPanel File Manager, or Git depending on your host.
+  </Step>
+
+  <Step title="Configure Domain">
+    Point your domain to the hosting server.
+  </Step>
+
+  <Step title="Enable SSL">
+    Install SSL certificate for HTTPS support.
+  </Step>
+
+  <Step title="Test & Launch">
+    Verify all functionality before going live.
+  </Step>
+</Steps>
+
+## Shared Hosting Deployment
+
+### Recommended Providers
+
+<Tabs>
+  <Tab title="Bluehost">
+    **Recommended Plan:** Choice Plus ($5.45/month)
+    
+    **Features:**
+    - Free domain for 1 year
+    - Free SSL certificate
+    - PHP 7.4+ support
+    - One-click WordPress (if needed later)
+    - 24/7 support
+    
+    **Best for:** Complete beginners, small restaurants
+  </Tab>
+
+  <Tab title="SiteGround">
+    **Recommended Plan:** GrowBig ($6.99/month)
+    
+    **Features:**
+    - Superior performance
+    - Free SSL & CDN
+    - PHP 8.1+ support
+    - Daily backups
+    - Staging environment
+    
+    **Best for:** Performance-focused sites
+  </Tab>
+
+  <Tab title="HostGator">
+    **Recommended Plan:** Baby Plan ($3.75/month)
+    
+    **Features:**
+    - Unlimited websites
+    - Free SSL
+    - PHP 7.4+ support
+    - Unmetered bandwidth
+    - Easy-to-use cPanel
+    
+    **Best for:** Budget-conscious users
+  </Tab>
+</Tabs>
+
+### Deployment via cPanel
+
+<Steps>
+  <Step title="Access cPanel">
+    Login to your hosting account and access cPanel (usually at `yourdomain.com/cpanel`).
+  </Step>
+
+  <Step title="Navigate to File Manager">
+    Click on **File Manager** in the Files section.
+  </Step>
+
+  <Step title="Upload Files">
+    Navigate to `public_html` (or `www` directory):
+    
+    1. Click **Upload** button
+    2. Select all BaresEficientes files
+    3. Wait for upload to complete
+    
+    Alternatively, upload a ZIP file and extract it:
+    ```
+    1. Upload BaresEficientes.zip
+    2. Right-click → Extract
+    3. Delete the ZIP file
+    ```
+  </Step>
+
+  <Step title="Configure PHP Version">
+    In cPanel, go to **Select PHP Version**:
+    
+    - Choose PHP 7.4 or higher (8.1 recommended)
+    - Enable required extensions: curl, json, mbstring, openssl
+  </Step>
+
+  <Step title="Set File Permissions">
+    Right-click files/folders → **Change Permissions**:
+    
+    - Directories: 755
+    - PHP files: 644
+    - HTML/CSS/JS: 644
+  </Step>
+
+  <Step title="Test Your Site">
+    Visit `https://yourdomain.com` to verify deployment.
+  </Step>
+</Steps>
+
+<Tip>
+  Most cPanel installations include **Softaculous** for one-click installations, but BaresEficientes is a static site with PHP forms, so manual upload is recommended.
+</Tip>
+
+### Deployment via FTP
+
+<Steps>
+  <Step title="Download FTP Client">
+    Download and install [FileZilla](https://filezilla-project.org/) (free and cross-platform).
+  </Step>
+
+  <Step title="Get FTP Credentials">
+    From your hosting provider, get:
+    - FTP Host (e.g., `ftp.yourdomain.com`)
+    - Username
+    - Password
+    - Port (usually 21 for FTP, 22 for SFTP)
+  </Step>
+
+  <Step title="Connect to Server">
+    In FileZilla:
+    
+    1. Enter host, username, password, and port
+    2. Click **Quickconnect**
+    3. Trust the certificate if prompted
+  </Step>
+
+  <Step title="Upload Files">
+    1. Navigate to `public_html` in the remote site panel (right side)
+    2. Select all BaresEficientes files in local site panel (left side)
+    3. Right-click → **Upload**
+    4. Wait for transfer to complete
+  </Step>
+
+  <Step title="Verify Upload">
+    Check that all files transferred successfully. Look for:
+    - index.html
+    - assets/ folder with all subfolders
+    - forms/ folder with PHP files
+  </Step>
+</Steps>
+
+<Warning>
+  Use SFTP (port 22) instead of regular FTP (port 21) for secure file transfer. Most modern hosts support SFTP.
+</Warning>
+
+## VPS Deployment
+
+### Prerequisites
+
+- VPS with Ubuntu 20.04 or 22.04 LTS
+- Root or sudo access
+- Basic command line knowledge
+
+### Initial Server Setup
+
+<Steps>
+  <Step title="Connect via SSH">
+    ```bash
+    ssh root@your-server-ip
+    ```
+  </Step>
+
+  <Step title="Update System">
+    ```bash
+    apt update && apt upgrade -y
+    ```
+  </Step>
+
+  <Step title="Install LAMP Stack">
+    ```bash
+    # Install Apache
+    apt install apache2 -y
+    
+    # Install PHP and extensions
+    apt install php8.1 php8.1-cli php8.1-curl php8.1-mbstring php8.1-xml -y
+    
+    # Install MariaDB (optional, for future use)
+    apt install mariadb-server -y
+    ```
+  </Step>
+
+  <Step title="Configure Firewall">
+    ```bash
+    ufw allow OpenSSH
+    ufw allow 'Apache Full'
+    ufw enable
+    ```
+  </Step>
+
+  <Step title="Enable Apache Modules">
+    ```bash
+    a2enmod rewrite
+    a2enmod ssl
+    systemctl restart apache2
+    ```
+  </Step>
+</Steps>
+
+### Deploy Application
+
+<Steps>
+  <Step title="Create Document Root">
+    ```bash
+    mkdir -p /var/www/html/BaresEficientes
+    ```
+  </Step>
+
+  <Step title="Upload Files">
+    From your local machine, use SCP:
+    
+    ```bash
+    scp -r /path/to/BaresEficientes/* root@your-server-ip:/var/www/html/BaresEficientes/
+    ```
+    
+    Or use Git:
+    ```bash
+    cd /var/www/html/
+    git clone https://github.com/yourusername/BaresEficientes.git
+    ```
+  </Step>
+
+  <Step title="Set Permissions">
+    ```bash
+    chown -R www-data:www-data /var/www/html/BaresEficientes
+    find /var/www/html/BaresEficientes -type d -exec chmod 755 {} \;
+    find /var/www/html/BaresEficientes -type f -exec chmod 644 {} \;
+    ```
+  </Step>
+
+  <Step title="Configure Virtual Host">
+    Create `/etc/apache2/sites-available/BaresEficientes.conf`:
+    
+    ```apache
+    <VirtualHost *:80>
+        ServerName yourdomain.com
+        ServerAlias www.yourdomain.com
+        DocumentRoot /var/www/html/BaresEficientes
+        
+        <Directory /var/www/html/BaresEficientes>
+            Options -Indexes +FollowSymLinks
+            AllowOverride All
+            Require all granted
+        </Directory>
+        
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+        CustomLog ${APACHE_LOG_DIR}/access.log combined
+    </VirtualHost>
+    ```
+  </Step>
+
+  <Step title="Enable Site">
+    ```bash
+    a2ensite BaresEficientes
+    a2dissite 000-default
+    systemctl reload apache2
+    ```
+  </Step>
+</Steps>
+
+## Cloud Platform Deployment
+
+### AWS (Amazon Web Services)
+
+<Accordion title="Deploy on AWS Amplify">
+  AWS Amplify is perfect for static sites with dynamic features.
+
+  <Steps>
+    <Step title="Install AWS CLI">
+      ```bash
+      curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+      unzip awscliv2.zip
+      sudo ./aws/install
+      ```
+    </Step>
+
+    <Step title="Configure AWS">
+      ```bash
+      aws configure
+      # Enter your AWS Access Key ID
+      # Enter your AWS Secret Access Key
+      # Default region: us-east-1
+      # Default output format: json
+      ```
+    </Step>
+
+    <Step title="Install Amplify CLI">
+      ```bash
+      npm install -g @aws-amplify/cli
+      amplify configure
+      ```
+    </Step>
+
+    <Step title="Initialize Project">
+      ```bash
+      cd /path/to/BaresEficientes
+      amplify init
+      # Follow prompts
+      ```
+    </Step>
+
+    <Step title="Add Hosting">
+      ```bash
+      amplify add hosting
+      # Select: Hosting with Amplify Console
+      # Select: Manual deployment
+      ```
+    </Step>
+
+    <Step title="Publish">
+      ```bash
+      amplify publish
+      ```
+    </Step>
+  </Steps>
+
+  <Note>
+    AWS Amplify automatically provides SSL, CDN, and handles deployments. Estimated cost: $0-5/month for small sites.
+  </Note>
+</Accordion>
+
+<Accordion title="Deploy on AWS EC2">
+  For full control, use EC2 (similar to VPS deployment).
+
+  **Launch Instance:**
+  1. Choose Ubuntu Server 22.04 LTS
+  2. Select t2.micro (Free tier eligible)
+  3. Configure security group: Allow HTTP (80), HTTPS (443), SSH (22)
+  4. Download key pair
+
+  **Connect and Deploy:**
+  ```bash
+  chmod 400 your-key.pem
+  ssh -i your-key.pem ubuntu@your-ec2-ip
+  ```
+
+  Then follow the [VPS deployment steps](#vps-deployment) above.
+</Accordion>
+
+### Google Cloud Platform
+
+<Accordion title="Deploy on Google Cloud Storage">
+  Perfect for static hosting with global CDN.
+
+  <Steps>
+    <Step title="Create Bucket">
+      ```bash
+      gsutil mb gs://yourdomain.com
+      ```
+    </Step>
+
+    <Step title="Upload Files">
+      ```bash
+      gsutil -m cp -r /path/to/BaresEficientes/* gs://yourdomain.com
+      ```
+    </Step>
+
+    <Step title="Make Bucket Public">
+      ```bash
+      gsutil iam ch allUsers:objectViewer gs://yourdomain.com
+      ```
+    </Step>
+
+    <Step title="Configure Website">
+      ```bash
+      gsutil web set -m index.html -e 404.html gs://yourdomain.com
+      ```
+    </Step>
+  </Steps>
+
+  <Warning>
+    Google Cloud Storage doesn't support PHP execution. For PHP forms, use Google App Engine or Compute Engine instead.
+  </Warning>
+</Accordion>
+
+### DigitalOcean
+
+<Accordion title="Deploy on DigitalOcean Droplet">
+  DigitalOcean offers simple VPS hosting (called Droplets).
+
+  <Steps>
+    <Step title="Create Droplet">
+      1. Choose Ubuntu 22.04 LTS
+      2. Select Basic plan: $6/month (1GB RAM)
+      3. Choose datacenter region closest to customers
+      4. Add SSH key or use password
+    </Step>
+
+    <Step title="Access Droplet">
+      ```bash
+      ssh root@your-droplet-ip
+      ```
+    </Step>
+
+    <Step title="Run One-Click Setup">
+      DigitalOcean offers pre-configured LAMP:
+      
+      Or install manually following [VPS deployment](#vps-deployment) steps.
+    </Step>
+
+    <Step title="Deploy Application">
+      ```bash
+      cd /var/www/html
+      git clone https://github.com/yourusername/BaresEficientes.git
+      chown -R www-data:www-data BaresEficientes
+      ```
+    </Step>
+
+    <Step title="Configure Firewall">
+      ```bash
+      ufw allow OpenSSH
+      ufw allow 'Apache Full'
+      ufw enable
+      ```
+    </Step>
+  </Steps>
+</Accordion>
+
+## SSL/HTTPS Setup
+
+### Free SSL with Let's Encrypt
+
+<Steps>
+  <Step title="Install Certbot">
+    For Ubuntu/Debian with Apache:
+    
+    ```bash
+    apt install certbot python3-certbot-apache -y
+    ```
+    
+    For Nginx:
+    ```bash
+    apt install certbot python3-certbot-nginx -y
+    ```
+  </Step>
+
+  <Step title="Obtain Certificate">
+    ```bash
+    certbot --apache -d yourdomain.com -d www.yourdomain.com
+    ```
+    
+    Follow the prompts:
+    - Enter email address
+    - Agree to terms
+    - Choose to redirect HTTP to HTTPS (recommended)
+  </Step>
+
+  <Step title="Verify Auto-Renewal">
+    ```bash
+    certbot renew --dry-run
+    ```
+    
+    Certificates auto-renew every 90 days.
+  </Step>
+
+  <Step title="Test SSL Configuration">
+    Visit [SSL Labs](https://www.ssllabs.com/ssltest/) to test your SSL setup.
+  </Step>
+</Steps>
+
+<Tip>
+  Most shared hosting providers offer free SSL certificates through cPanel (AutoSSL or Let's Encrypt integration).
+</Tip>
+
+### SSL on Shared Hosting
+
+<Steps>
+  <Step title="Access cPanel SSL/TLS">
+    Login to cPanel → SSL/TLS Status or Let's Encrypt
+  </Step>
+
+  <Step title="Install Certificate">
+    Click **Install SSL** or **Issue** next to your domain
+  </Step>
+
+  <Step title="Enable Force HTTPS">
+    Add to `.htaccess`:
+    
+    ```apache
+    RewriteEngine On
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    ```
+  </Step>
+</Steps>
+
+## PHP Version Management
+
+### Check Current PHP Version
+
+```bash
+php -v
+```
+
+### Change PHP Version (cPanel)
+
+<Steps>
+  <Step title="Access PHP Selector">
+    cPanel → Software → Select PHP Version
+  </Step>
+
+  <Step title="Choose Version">
+    Select PHP 7.4 or higher (8.1 recommended)
+  </Step>
+
+  <Step title="Enable Extensions">
+    Check required extensions:
+    - curl
+    - json
+    - mbstring
+    - openssl
+  </Step>
+
+  <Step title="Save Changes">
+    Click **Save** and verify changes take effect
+  </Step>
+</Steps>
+
+### Change PHP Version (VPS)
+
+```bash
+# Install additional PHP version
+apt install php8.1 php8.1-fpm
+
+# Set default version
+update-alternatives --set php /usr/bin/php8.1
+
+# For Apache
+a2dismod php7.4
+a2enmod php8.1
+systemctl restart apache2
+```
+
+## Troubleshooting Deployment Issues
+
+<AccordionGroup>
+  <Accordion title="Site shows directory listing instead of homepage">
+    **Cause:** Missing index.html or incorrect DirectoryIndex
+    
+    **Solution:**
+    
+    Add to `.htaccess`:
+    ```apache
+    DirectoryIndex index.html index.htm
+    ```
+    
+    Or in Apache config:
+    ```apache
+    <Directory /var/www/html/BaresEficientes>
+        DirectoryIndex index.html
+    </Directory>
+    ```
+  </Accordion>
+
+  <Accordion title="Forms return 500 error">
+    **Cause:** PHP execution issues or missing library
+    
+    **Solution:**
+    
+    1. Check error logs:
+       ```bash
+       tail -f /var/log/apache2/error.log
+       ```
+    
+    2. Verify PHP is working:
+       ```php
+       <?php phpinfo(); ?>
+       ```
+    
+    3. Check file permissions on PHP files (should be 644)
+    
+    4. Ensure PHP Email Form library exists or implement alternative
+  </Accordion>
+
+  <Accordion title="CSS/JavaScript not loading">
+    **Cause:** Incorrect paths or MIME type issues
+    
+    **Solution:**
+    
+    1. Check browser console for 404 errors
+    
+    2. Verify files uploaded to correct location
+    
+    3. Add to `.htaccess`:
+       ```apache
+       AddType text/css .css
+       AddType application/javascript .js
+       ```
+    
+    4. Clear browser cache
+  </Accordion>
+
+  <Accordion title="Email forms not sending">
+    **Cause:** mail() function disabled or SMTP misconfiguration
+    
+    **Solution:**
+    
+    1. Test mail function:
+       ```php
+       <?php
+       mail('test@example.com', 'Test', 'Test message');
+       echo 'Mail sent';
+       ?>
+       ```
+    
+    2. Check spam folder
+    
+    3. Configure SMTP instead of mail()
+    
+    4. Verify SPF/DKIM records for domain
+  </Accordion>
+
+  <Accordion title="Site loads slowly">
+    **Cause:** Large images, no caching, or server location
+    
+    **Solution:**
+    
+    1. Optimize images (use WebP format)
+    
+    2. Enable caching in `.htaccess`:
+       ```apache
+       <IfModule mod_expires.c>
+         ExpiresActive On
+         ExpiresByType image/jpg "access plus 1 year"
+         ExpiresByType image/jpeg "access plus 1 year"
+         ExpiresByType image/gif "access plus 1 year"
+         ExpiresByType image/png "access plus 1 year"
+         ExpiresByType text/css "access plus 1 month"
+         ExpiresByType application/javascript "access plus 1 month"
+       </IfModule>
+       ```
+    
+    3. Use CDN (Cloudflare free tier)
+    
+    4. Enable compression (already in .htaccess example)
+  </Accordion>
+
+  <Accordion title="Permission denied errors">
+    **Cause:** Incorrect file ownership or permissions
+    
+    **Solution:**
+    
+    ```bash
+    # Fix ownership
+    chown -R www-data:www-data /var/www/html/BaresEficientes
+    
+    # Fix permissions
+    find /var/www/html/BaresEficientes -type d -exec chmod 755 {} \;
+    find /var/www/html/BaresEficientes -type f -exec chmod 644 {} \;
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Post-Deployment Optimization
+
+### Performance Optimization
+
+<Steps>
+  <Step title="Enable Gzip Compression">
+    Add to `.htaccess`:
+    
+    ```apache
+    <IfModule mod_deflate.c>
+      AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json
+    </IfModule>
+    ```
+  </Step>
+
+  <Step title="Optimize Images">
+    Use tools like:
+    - [TinyPNG](https://tinypng.com/) for PNG compression
+    - [Squoosh](https://squoosh.app/) for WebP conversion
+    - ImageMagick for batch processing
+  </Step>
+
+  <Step title="Enable Browser Caching">
+    Already included in setup .htaccess, but verify:
+    
+    ```apache
+    <IfModule mod_expires.c>
+      ExpiresActive On
+      ExpiresDefault "access plus 1 month"
+    </IfModule>
+    ```
+  </Step>
+
+  <Step title="Setup CDN">
+    Free option: [Cloudflare](https://www.cloudflare.com/)
+    
+    1. Create account
+    2. Add your domain
+    3. Update nameservers
+    4. Enable automatic optimizations
+  </Step>
+</Steps>
+
+### Security Hardening
+
+<Steps>
+  <Step title="Update .htaccess Security">
+    ```apache
+    # Prevent access to sensitive files
+    <FilesMatch "^\.">
+      Order allow,deny
+      Deny from all
+    </FilesMatch>
+    
+    # Disable directory browsing
+    Options -Indexes
+    
+    # Protect against XSS
+    <IfModule mod_headers.c>
+      Header set X-Content-Type-Options "nosniff"
+      Header set X-Frame-Options "SAMEORIGIN"
+      Header set X-XSS-Protection "1; mode=block"
+    </IfModule>
+    ```
+  </Step>
+
+  <Step title="Implement Rate Limiting">
+    For form submissions, add to PHP files:
+    
+    ```php
+    session_start();
+    $max_requests = 5;
+    $time_period = 3600; // 1 hour
+    
+    if (!isset($_SESSION['form_submissions'])) {
+        $_SESSION['form_submissions'] = [];
+    }
+    
+    $recent_submissions = array_filter(
+        $_SESSION['form_submissions'],
+        function($time) use ($time_period) {
+            return (time() - $time) < $time_period;
+        }
+    );
+    
+    if (count($recent_submissions) >= $max_requests) {
+        die('Too many requests. Please try again later.');
+    }
+    
+    $_SESSION['form_submissions'][] = time();
+    ```
+  </Step>
+
+  <Step title="Regular Updates">
+    - Keep PHP version updated
+    - Update libraries in assets/vendor/
+    - Monitor security advisories
+    - Backup regularly
+  </Step>
+</Steps>
+
+## Monitoring & Maintenance
+
+### Setup Uptime Monitoring
+
+Free services:
+- [UptimeRobot](https://uptimerobot.com/) - Monitor every 5 minutes
+- [Pingdom](https://www.pingdom.com/) - Free tier available
+- [StatusCake](https://www.statuscake.com/) - Unlimited tests
+
+### Enable Error Logging
+
+Add to PHP files:
+
+```php
+// At the top of contact.php and book-a-table.php
+ini_set('display_errors', 0);
+ini_set('log_errors', 1);
+ini_set('error_log', '../error.log');
+```
+
+<Warning>
+  Never display errors in production. Always log them instead.
+</Warning>
+
+### Backup Strategy
+
+<Steps>
+  <Step title="Automated Backups">
+    Most hosting providers offer automated backups. Enable:
+    - Daily backups (at minimum)
+    - Retain for 30 days
+    - Store off-site
+  </Step>
+
+  <Step title="Manual Backup Script">
+    ```bash
+    #!/bin/bash
+    BACKUP_DIR="/backups/BaresEficientes"
+    DATE=$(date +%Y%m%d)
+    
+    mkdir -p $BACKUP_DIR
+    tar -czf $BACKUP_DIR/backup-$DATE.tar.gz /var/www/html/BaresEficientes
+    
+    # Delete backups older than 30 days
+    find $BACKUP_DIR -name "backup-*.tar.gz" -mtime +30 -delete
+    ```
+  </Step>
+
+  <Step title="Schedule with Cron">
+    ```bash
+    crontab -e
+    
+    # Add this line for daily backups at 2 AM
+    0 2 * * * /path/to/backup-script.sh
+    ```
+  </Step>
+</Steps>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Customize Your Site" icon="palette" href="/customization/styling">
+    Learn how to customize colors, fonts, and content
+  </Card>
+  
+  <Card title="Forms Configuration" icon="envelope" href="/components/forms">
+    Configure contact forms and reservations
+  </Card>
+  
+  <Card title="Content Updates" icon="pen-to-square" href="/customization/content">
+    Update text, images, and menu items
+  </Card>
+  
+  <Card title="Configuration" icon="gear" href="/customization/configuration">
+    Configure analytics and integrations
+  </Card>
+</CardGroup>
+
+## Getting Help
+
+If you encounter issues not covered in this guide:
+
+1. Check server error logs
+2. Review [Setup Guide](/deployment/setup) prerequisites
+3. Test in a staging environment first
+4. Contact your hosting provider's support
+5. Check the [Getting Started](/getting-started) guide for common issues

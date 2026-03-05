@@ -1,0 +1,426 @@
+---
+title: 'Gallery System'
+description: 'Implement and customize the Swiper-based image gallery with lightbox'
+icon: 'images'
+---
+
+The BaresEficientes template features a beautiful image gallery powered by Swiper.js with integrated GLightbox for full-screen viewing capabilities.
+
+## Gallery Overview
+
+The gallery section showcases photos of your restaurant, bar, food, and atmosphere using a responsive carousel with lightbox functionality.
+
+## Swiper Configuration
+
+The gallery uses a customized Swiper setup optimized for image display:
+
+```html index.html
+<script type="application/json" class="swiper-config">
+{
+  "loop": true,
+  "speed": 600,
+  "autoplay": {
+    "delay": 5000
+  },
+  "slidesPerView": "auto",
+  "centeredSlides": true,
+  "pagination": {
+    "el": ".swiper-pagination",
+    "type": "bullets",
+    "clickable": true
+  },
+  "breakpoints": {
+    "320": {
+      "slidesPerView": 1,
+      "spaceBetween": 0
+    },
+    "768": {
+      "slidesPerView": 3,
+      "spaceBetween": 20
+    },
+    "1200": {
+      "slidesPerView": 5,
+      "spaceBetween": 20
+    }
+  }
+}
+</script>
+```
+
+### Configuration Breakdown
+
+<AccordionGroup>
+  <Accordion title="Core Settings">
+    - **loop**: `true` - Infinite scrolling
+    - **speed**: `600` - 600ms transition speed
+    - **autoplay.delay**: `5000` - 5 seconds between slides
+    - **slidesPerView**: `"auto"` - Automatic slide sizing
+    - **centeredSlides**: `true` - Centers the active slide
+  </Accordion>
+
+  <Accordion title="Responsive Breakpoints">
+    - **320px**: 1 image on mobile (0px spacing)
+    - **768px**: 3 images on tablets (20px spacing)
+    - **1200px**: 5 images on desktop (20px spacing)
+  </Accordion>
+
+  <Accordion title="Pagination">
+    - Bullet-style navigation
+    - Clickable bullets for direct navigation
+    - Auto-generated based on number of slides
+  </Accordion>
+</AccordionGroup>
+
+## Gallery Structure
+
+The complete gallery section with lightbox integration:
+
+```html index.html
+<section id="gallery" class="gallery section light-background">
+  <!-- Section Title -->
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Galeria</h2>
+    <p><span>Nuestra</span> <span class="description-title">Galeria de fotos</span></p>
+  </div>
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="swiper init-swiper">
+      <!-- Swiper config here -->
+      <div class="swiper-wrapper align-items-center">
+        <!-- Gallery items here -->
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
+</section>
+```
+
+## Gallery Image Items
+
+Each gallery item combines Swiper slides with GLightbox functionality:
+
+<CodeGroup>
+```html Basic Gallery Item
+<div class="swiper-slide">
+  <a class="glightbox" 
+     data-gallery="images-gallery" 
+     href="assets/img/gallery/gallery-1.jpg">
+    <img src="assets/img/gallery/gallery-1.jpg" 
+         class="img-fluid" 
+         alt="">
+  </a>
+</div>
+```
+
+```html Multiple Items
+<div class="swiper-slide">
+  <a class="glightbox" 
+     data-gallery="images-gallery" 
+     href="assets/img/gallery/gallery-2.jpg">
+    <img src="assets/img/gallery/gallery-2.jpg" 
+         class="img-fluid" 
+         alt="">
+  </a>
+</div>
+
+<div class="swiper-slide">
+  <a class="glightbox" 
+     data-gallery="images-gallery" 
+     href="assets/img/gallery/gallery-3.jpg">
+    <img src="assets/img/gallery/gallery-3.jpg" 
+         class="img-fluid" 
+         alt="">
+  </a>
+</div>
+```
+</CodeGroup>
+
+## Complete Gallery Items
+
+The template includes 8 gallery images:
+
+```html index.html
+<div class="swiper-wrapper align-items-center">
+  <div class="swiper-slide">
+    <a class="glightbox" data-gallery="images-gallery" href="assets/img/gallery/gallery-1.jpg">
+      <img src="assets/img/gallery/gallery-1.jpg" class="img-fluid" alt="">
+    </a>
+  </div>
+  <div class="swiper-slide">
+    <a class="glightbox" data-gallery="images-gallery" href="assets/img/gallery/gallery-2.jpg">
+      <img src="assets/img/gallery/gallery-2.jpg" class="img-fluid" alt="">
+    </a>
+  </div>
+  <div class="swiper-slide">
+    <a class="glightbox" data-gallery="images-gallery" href="assets/img/gallery/gallery-3.jpg">
+      <img src="assets/img/gallery/gallery-3.jpg" class="img-fluid" alt="">
+    </a>
+  </div>
+  <div class="swiper-slide">
+    <a class="glightbox" data-gallery="images-gallery" href="assets/img/gallery/gallery-4.jpg">
+      <img src="assets/img/gallery/gallery-4.jpg" class="img-fluid" alt="">
+    </a>
+  </div>
+  <div class="swiper-slide">
+    <a class="glightbox" data-gallery="images-gallery" href="assets/img/gallery/gallery-5.jpg">
+      <img src="assets/img/gallery/gallery-5.jpg" class="img-fluid" alt="">
+    </a>
+  </div>
+  <div class="swiper-slide">
+    <a class="glightbox" data-gallery="images-gallery" href="assets/img/gallery/gallery-6.jpg">
+      <img src="assets/img/gallery/gallery-6.jpg" class="img-fluid" alt="">
+    </a>
+  </div>
+  <div class="swiper-slide">
+    <a class="glightbox" data-gallery="images-gallery" href="assets/img/gallery/gallery-7.jpg">
+      <img src="assets/img/gallery/gallery-7.jpg" class="img-fluid" alt="">
+    </a>
+  </div>
+  <div class="swiper-slide">
+    <a class="glightbox" data-gallery="images-gallery" href="assets/img/gallery/gallery-8.jpg">
+      <img src="assets/img/gallery/gallery-8.jpg" class="img-fluid" alt="">
+    </a>
+  </div>
+</div>
+```
+
+## GLightbox Integration
+
+The lightbox functionality is enabled through GLightbox:
+
+### Key Attributes
+
+<Tabs>
+  <Tab title="glightbox Class">
+    ```html
+    <a class="glightbox" href="assets/img/gallery/gallery-1.jpg">
+    ```
+    The `glightbox` class activates the lightbox on click.
+  </Tab>
+  
+  <Tab title="data-gallery">
+    ```html
+    <a class="glightbox" data-gallery="images-gallery" href="...">
+    ```
+    Groups images together for gallery navigation within the lightbox.
+  </Tab>
+  
+  <Tab title="img-fluid">
+    ```html
+    <img src="..." class="img-fluid" alt="">
+    ```
+    Makes images responsive using Bootstrap classes.
+  </Tab>
+</Tabs>
+
+## Adding New Gallery Images
+
+<Steps>
+  <Step title="Prepare Images">
+    Optimize your images for web:
+    - Recommended size: 800x600px or similar ratio
+    - Format: JPG or PNG
+    - Compress for fast loading
+    - Place in `assets/img/gallery/` directory
+  </Step>
+  
+  <Step title="Create Swiper Slide">
+    Use this template for each new image:
+    ```html
+    <div class="swiper-slide">
+      <a class="glightbox" 
+         data-gallery="images-gallery" 
+         href="assets/img/gallery/your-image.jpg">
+        <img src="assets/img/gallery/your-image.jpg" 
+             class="img-fluid" 
+             alt="Description of image">
+      </a>
+    </div>
+    ```
+  </Step>
+  
+  <Step title="Insert into Wrapper">
+    Add your slide inside the `<div class="swiper-wrapper align-items-center">` container.
+  </Step>
+  
+  <Step title="Test the Gallery">
+    - Verify the image appears in the carousel
+    - Click to test lightbox functionality
+    - Check navigation between images
+  </Step>
+</Steps>
+
+## Responsive Image Display
+
+<CardGroup cols={3}>
+  <Card title="Mobile (320px)" icon="mobile">
+    1 image visible
+    
+    No spacing
+    
+    Full width display
+  </Card>
+  
+  <Card title="Tablet (768px)" icon="tablet">
+    3 images visible
+    
+    20px spacing
+    
+    Centered layout
+  </Card>
+  
+  <Card title="Desktop (1200px)" icon="desktop">
+    5 images visible
+    
+    20px spacing
+    
+    Wide gallery view
+  </Card>
+</CardGroup>
+
+## Lightbox Features
+
+GLightbox provides advanced viewing capabilities:
+
+<Accordion title="Navigation">
+  - **Arrow Keys**: Navigate between images
+  - **Click Arrows**: Previous/Next buttons
+  - **Thumbnails**: Optional thumbnail navigation
+  - **Swipe**: Touch gesture support on mobile
+</Accordion>
+
+<Accordion title="Controls">
+  - **Zoom**: Click or pinch to zoom
+  - **Close**: ESC key or close button
+  - **Full Screen**: Expand to full browser window
+  - **Download**: Optional download button
+</Accordion>
+
+## Customization Options
+
+<CardGroup cols={2}>
+  <Card title="Adjust Slide Count" icon="sliders">
+    Modify `slidesPerView` values in breakpoints:
+    ```json
+    "1200": {
+      "slidesPerView": 7,
+      "spaceBetween": 15
+    }
+    ```
+  </Card>
+  
+  <Card title="Change Spacing" icon="ruler">
+    Update `spaceBetween` values:
+    ```json
+    "768": {
+      "slidesPerView": 3,
+      "spaceBetween": 30
+    }
+    ```
+  </Card>
+  
+  <Card title="Disable Autoplay" icon="pause">
+    Remove the autoplay configuration:
+    ```json
+    {
+      "loop": true,
+      "speed": 600,
+      // Remove autoplay section
+    }
+    ```
+  </Card>
+  
+  <Card title="Center Active Slide" icon="arrows-left-right">
+    Toggle centered slides:
+    ```json
+    "centeredSlides": false
+    ```
+  </Card>
+</CardGroup>
+
+## Image Optimization Tips
+
+<Note>
+For best performance, optimize gallery images:
+- Use WebP format for better compression
+- Serve responsive images with `srcset`
+- Enable lazy loading for images below the fold
+- Compress images to under 200KB when possible
+</Note>
+
+## Alternative Gallery Layouts
+
+You can modify the gallery for different styles:
+
+<Tabs>
+  <Tab title="Grid Gallery">
+    ```html
+    <div class="row gy-4">
+      <div class="col-lg-3 col-md-4 col-6">
+        <a class="glightbox" data-gallery="images-gallery" href="...">
+          <img src="..." class="img-fluid" alt="">
+        </a>
+      </div>
+      <!-- More columns -->
+    </div>
+    ```
+  </Tab>
+  
+  <Tab title="Masonry Gallery">
+    Use a masonry library like Isotope or Masonry.js with the same GLightbox integration.
+  </Tab>
+  
+  <Tab title="Lightbox Only">
+    Remove Swiper, keep just the lightbox:
+    ```html
+    <a class="glightbox" data-gallery="images-gallery" href="...">
+      <img src="..." alt="">
+    </a>
+    ```
+  </Tab>
+</Tabs>
+
+## Required Libraries
+
+The gallery requires these vendor libraries:
+
+```html
+<!-- Swiper CSS -->
+<link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+<!-- GLightbox CSS -->
+<link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+```
+
+```html
+<!-- Swiper JS -->
+<script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+<!-- GLightbox JS -->
+<script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+```
+
+<Tip>
+Both libraries are included in the template and initialized automatically by the main JavaScript file.
+</Tip>
+
+## Section Location
+
+The gallery section is located at **lines 981-1038** in `index.html` with the ID `#gallery`.
+
+## Animation Effects
+
+The gallery section uses AOS animations:
+
+```html
+<div class="container section-title" data-aos="fade-up">
+  <h2>Galeria</h2>
+  <p><span>Nuestra</span> <span class="description-title">Galeria de fotos</span></p>
+</div>
+
+<div class="container" data-aos="fade-up" data-aos-delay="100">
+  <!-- Gallery content -->
+</div>
+```
+
+The `data-aos` attributes create smooth fade-in animations when scrolling to the gallery section.

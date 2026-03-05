@@ -1,0 +1,431 @@
+---
+title: 'Server Setup'
+description: 'Configure your server environment for BaresEficientes deployment'
+---
+
+## Overview
+
+BaresEficientes requires a web server with PHP support to handle form submissions. This guide covers all necessary server configuration and pre-deployment requirements.
+
+## Server Requirements
+
+### Minimum Requirements
+
+<CardGroup cols={2}>
+  <Card title="Web Server" icon="server">
+    Apache 2.4+ or Nginx 1.18+
+  </Card>
+  <Card title="PHP Version" icon="php">
+    PHP 7.4 or higher (PHP 8.0+ recommended)
+  </Card>
+  <Card title="Disk Space" icon="hard-drive">
+    Minimum 50 MB
+  </Card>
+  <Card title="SSL Certificate" icon="lock">
+    Recommended for production
+  </Card>
+</CardGroup>
+
+### Required PHP Extensions
+
+```bash
+php -m | grep -E 'curl|json|mbstring|openssl'
+```
+
+Essential extensions:
+- `php-curl` - For email delivery via SMTP
+- `php-json` - For processing AJAX requests
+- `php-mbstring` - For handling UTF-8 characters
+- `php-openssl` - For secure email transmission
+
+<Warning>
+  Without these extensions, contact forms and table reservations will not function properly.
+</Warning>
+
+## File Structure
+
+The BaresEficientes project follows this structure:
+
+```
+BaresEficientes/
+├── index.html              # Main entry point
+├── assets/
+│   ├── css/
+│   │   ├── main.css       # Primary stylesheet
+│   │   └── paleta_colores.css
+│   ├── js/
+│   │   └── main.js        # Main JavaScript
+│   ├── img/               # Images and media
+│   └── vendor/            # Third-party libraries
+│       ├── bootstrap/
+│       ├── aos/
+│       ├── glightbox/
+│       ├── swiper/
+│       └── php-email-form/
+│           └── validate.js
+└── forms/
+    ├── contact.php        # Contact form handler
+    └── book-a-table.php   # Reservation handler
+```
+
+<Tip>
+  Keep this structure intact when uploading. The PHP files reference assets using relative paths.
+</Tip>
+
+## PHP Configuration
+
+### Step 1: Configure Email Recipients
+
+<Steps>
+  <Step title="Edit Contact Form">
+    Open `forms/contact.php` and update the email address:
+    
+    ```php forms/contact.php
+    // Replace with your actual email address
+    $receiving_email_address = 'your-email@yourdomain.com';
+    ```
+  </Step>
+
+  <Step title="Edit Reservation Form">
+    Open `forms/book-a-table.php` and update the email address:
+    
+    ```php forms/book-a-table.php
+    // Replace with your actual email address
+    $receiving_email_address = 'reservations@yourdomain.com';
+    ```
+  </Step>
+
+  <Step title="Test Email Configuration">
+    Verify the email addresses are valid and can receive messages from your server.
+  </Step>
+</Steps>
+
+### Step 2: PHP Email Form Library
+
+<Warning>
+  The PHP Email Form library is required for form functionality. The free version includes basic validation, but form submission requires the pro library.
+</Warning>
+
+The forms require the PHP Email Form library at:
+```
+assets/vendor/php-email-form/php-email-form.php
+```
+
+Both PHP files check for this library:
+
+```php
+if( file_exists($php_email_form = '../assets/vendor/php-email-form/php-email-form.php' )) {
+  include( $php_email_form );
+} else {
+  die( 'Unable to load the "PHP Email Form" Library!');
+}
+```
+
+<Accordion title="Alternative: Implement Custom Form Handler">
+  If you don't have the pro library, you can create a simple form handler:
+
+  ```php forms/contact.php
+  <?php
+  if ($_SERVER["REQUEST_METHOD"] == "POST") {
+      $name = filter_var($_POST['name'], FILTER_SANITIZE_STRING);
+      $email = filter_var($_POST['email'], FILTER_SANITIZE_EMAIL);
+      $subject = filter_var($_POST['subject'], FILTER_SANITIZE_STRING);
+      $message = filter_var($_POST['message'], FILTER_SANITIZE_STRING);
+      
+      $to = 'your-email@yourdomain.com';
+      $headers = "From: " . $email . "\r\n";
+      $headers .= "Reply-To: " . $email . "\r\n";
+      $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
+      
+      $email_body = "Name: $name\n";
+      $email_body .= "Email: $email\n";
+      $email_body .= "Subject: $subject\n\n";
+      $email_body .= "Message:\n$message\n";
+      
+      if (mail($to, $subject, $email_body, $headers)) {
+          echo json_encode(['status' => 'success']);
+      } else {
+          echo json_encode(['status' => 'error']);
+      }
+  }
+  ?>
+  ```
+</Accordion>
+
+## Email Server Setup
+
+### Option 1: Use Server's Built-in Mail
+
+Most shared hosting providers have `mail()` function enabled by default. No additional configuration needed.
+
+### Option 2: Configure SMTP
+
+For more reliable delivery, configure SMTP in both PHP files:
+
+```php
+$contact->smtp = array(
+  'host' => 'smtp.gmail.com',        // Your SMTP server
+  'username' => 'your-email@gmail.com',
+  'password' => 'your-app-password',
+  'port' => '587'                    // Usually 587 or 465
+);
+```
+
+<Accordion title="Popular SMTP Providers">
+  <AccordionGroup>
+    <Accordion title="Gmail SMTP">
+      ```php
+      $contact->smtp = array(
+        'host' => 'smtp.gmail.com',
+        'username' => 'your-email@gmail.com',
+        'password' => 'app-specific-password',
+        'port' => '587'
+      );
+      ```
+      
+      <Note>Gmail requires an app-specific password when 2FA is enabled.</Note>
+    </Accordion>
+
+    <Accordion title="SendGrid">
+      ```php
+      $contact->smtp = array(
+        'host' => 'smtp.sendgrid.net',
+        'username' => 'apikey',
+        'password' => 'your-sendgrid-api-key',
+        'port' => '587'
+      );
+      ```
+    </Accordion>
+
+    <Accordion title="Mailgun">
+      ```php
+      $contact->smtp = array(
+        'host' => 'smtp.mailgun.org',
+        'username' => 'postmaster@your-domain.mailgun.org',
+        'password' => 'your-mailgun-password',
+        'port' => '587'
+      );
+      ```
+    </Accordion>
+  </AccordionGroup>
+</Accordion>
+
+## File Permissions
+
+Set appropriate permissions to allow PHP execution:
+
+<Steps>
+  <Step title="PHP Files">
+    ```bash
+    chmod 644 forms/*.php
+    ```
+    
+    PHP files should be readable and executable by the web server.
+  </Step>
+
+  <Step title="Assets Directory">
+    ```bash
+    chmod 755 assets/
+    chmod -R 644 assets/*
+    chmod 755 assets/css assets/js assets/img assets/vendor
+    ```
+  </Step>
+
+  <Step title="Verify Ownership">
+    Ensure files are owned by the web server user (usually `www-data` or `apache`):
+    
+    ```bash
+    chown -R www-data:www-data /var/www/html/BaresEficientes
+    ```
+  </Step>
+</Steps>
+
+<Warning>
+  Never set permissions to 777. This creates security vulnerabilities.
+</Warning>
+
+## Web Server Configuration
+
+### Apache Configuration
+
+Create or modify `.htaccess` in the root directory:
+
+```apache .htaccess
+# Enable mod_rewrite
+RewriteEngine On
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Prevent directory listing
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Set default character encoding
+AddDefaultCharset UTF-8
+
+# Enable compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript
+</IfModule>
+```
+
+<Tip>
+  Most shared hosting providers run Apache with mod_rewrite enabled by default.
+</Tip>
+
+### Nginx Configuration
+
+For Nginx servers, add this to your site configuration:
+
+```nginx
+server {
+    listen 80;
+    server_name yourdomain.com;
+    root /var/www/html/BaresEficientes;
+    index index.html;
+
+    # Deny access to hidden files
+    location ~ /\. {
+        deny all;
+    }
+
+    # PHP-FPM configuration
+    location ~ \.php$ {
+        fastcgi_pass unix:/var/run/php/php8.1-fpm.sock;
+        fastcgi_index index.php;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    }
+
+    # Enable gzip compression
+    gzip on;
+    gzip_types text/css text/javascript application/javascript;
+}
+```
+
+## Pre-Deployment Checklist
+
+Before deploying to production, verify all items:
+
+<Steps>
+  <Step title="Configuration">
+    - [ ] Update email addresses in `contact.php` and `book-a-table.php`
+    - [ ] Configure SMTP settings (if using external mail server)
+    - [ ] Update meta tags in `index.html` (title, description, keywords)
+    - [ ] Replace placeholder images with your actual content
+    - [ ] Update favicon and apple-touch-icon
+  </Step>
+
+  <Step title="Testing">
+    - [ ] Test contact form submission locally
+    - [ ] Test table reservation form
+    - [ ] Verify email delivery
+    - [ ] Check all images load correctly
+    - [ ] Test responsive design on mobile devices
+    - [ ] Validate HTML/CSS
+  </Step>
+
+  <Step title="Security">
+    - [ ] Remove any development/debug code
+    - [ ] Verify file permissions are correct
+    - [ ] Ensure no sensitive data in version control
+    - [ ] Configure SSL certificate
+    - [ ] Set up security headers
+  </Step>
+
+  <Step title="Performance">
+    - [ ] Optimize images for web
+    - [ ] Minify CSS/JavaScript (if not already)
+    - [ ] Enable server compression
+    - [ ] Configure browser caching
+    - [ ] Test page load speed
+  </Step>
+
+  <Step title="Analytics & Monitoring">
+    - [ ] Verify Clarity analytics tracking code
+    - [ ] Set up error logging
+    - [ ] Configure uptime monitoring
+    - [ ] Test form submission tracking
+  </Step>
+</Steps>
+
+## Testing PHP Configuration
+
+Verify your PHP setup is working correctly:
+
+<Steps>
+  <Step title="Create Test File">
+    Create `test.php` in your root directory:
+    
+    ```php test.php
+    <?php
+    phpinfo();
+    ?>
+    ```
+  </Step>
+
+  <Step title="Access Via Browser">
+    Navigate to `https://yourdomain.com/test.php`
+    
+    Verify:
+    - PHP version is 7.4 or higher
+    - Required extensions are enabled
+    - `mail()` function is available (if not using SMTP)
+  </Step>
+
+  <Step title="Remove Test File">
+    ```bash
+    rm test.php
+    ```
+    
+    <Warning>Never leave phpinfo() exposed in production!</Warning>
+  </Step>
+</Steps>
+
+## Common Setup Issues
+
+<AccordionGroup>
+  <Accordion title="Forms not sending emails">
+    **Possible causes:**
+    - PHP mail() function disabled
+    - SMTP configuration incorrect
+    - Email address invalid
+    - PHP Email Form library missing
+    
+    **Solution:** Check server error logs and verify SMTP settings.
+  </Accordion>
+
+  <Accordion title="500 Internal Server Error">
+    **Possible causes:**
+    - Incorrect file permissions
+    - PHP syntax errors
+    - Missing PHP extensions
+    - .htaccess configuration issues
+    
+    **Solution:** Check server error logs at `/var/log/apache2/error.log` or similar.
+  </Accordion>
+
+  <Accordion title="CSS/JS not loading">
+    **Possible causes:**
+    - Incorrect relative paths
+    - Missing files after upload
+    - Server not serving static files
+    
+    **Solution:** Verify all files uploaded correctly and check browser console for errors.
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+Once your server is properly configured, proceed to the [Hosting](/deployment/hosting) guide to deploy your site.
+
+<Card title="Deployment Guide" icon="rocket" href="/deployment/hosting">
+  Learn how to deploy BaresEficientes to various hosting platforms
+</Card>

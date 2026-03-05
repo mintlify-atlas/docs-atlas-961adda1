@@ -1,0 +1,337 @@
+---
+title: 'Navigation'
+description: 'Header navigation component with responsive mobile menu and CTA button'
+icon: 'bars'
+---
+
+## Overview
+
+The BaresEficientes template includes a sticky header navigation system with responsive mobile support, smooth scrolling, and a prominent call-to-action button. The navigation automatically adapts for mobile devices with a toggle menu.
+
+## Header Structure
+
+The header uses Bootstrap's flexbox utilities and includes three main sections: logo, navigation menu, and CTA button.
+
+```html index.html
+<header id="header" class="header d-flex align-items-center sticky-top">
+  <div class="container position-relative d-flex align-items-center justify-content-between">
+
+    <a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+      <!-- Uncomment the line below if you also wish to use an image logo -->
+      <!-- <img src="assets/img/logo.png" alt=""> -->
+      <h1 class="sitename">BaresEficientes</h1>
+      <span>.</span>
+    </a>
+
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        <li><a href="#hero" class="active">Inicio<br></a></li>
+        <li><a href="#about">Acerca de</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#events">Eventos</a></li>
+        <li><a href="#chefs">Chefs</a></li>
+        <li><a href="#gallery">Galeria</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+      <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+    </nav>
+
+    <a class="btn-getstarted" href="index.html#book-a-table">Reserva una mesa</a>
+
+  </div>
+</header>
+```
+
+## Logo and Branding
+
+The logo section supports both text and image logos. By default, it displays the site name with a decorative period.
+
+### Text Logo (Default)
+
+```html
+<a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+  <h1 class="sitename">BaresEficientes</h1>
+  <span>.</span>
+</a>
+```
+
+### Image Logo (Optional)
+
+To use an image logo instead, uncomment this line:
+
+```html
+<a href="index.html" class="logo d-flex align-items-center me-auto me-xl-0">
+  <img src="assets/img/logo.png" alt="">
+  <h1 class="sitename">BaresEficientes</h1>
+</a>
+```
+
+<Note>
+  The logo uses flexbox with `me-auto me-xl-0` to ensure proper spacing on all screen sizes.
+</Note>
+
+## Navigation Menu
+
+The navigation menu uses hash-based anchor links for smooth scrolling to page sections.
+
+### Menu Items
+
+```html
+<nav id="navmenu" class="navmenu">
+  <ul>
+    <li><a href="#hero" class="active">Inicio</a></li>
+    <li><a href="#about">Acerca de</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#events">Eventos</a></li>
+    <li><a href="#chefs">Chefs</a></li>
+    <li><a href="#gallery">Galeria</a></li>
+    <li><a href="#contact">Contacto</a></li>
+  </ul>
+  <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+</nav>
+```
+
+### Adding New Menu Items
+
+To add a new navigation item:
+
+1. Add a new list item with an anchor link
+2. Use the `#section-id` format for the href
+3. Ensure the corresponding section exists with matching ID
+
+```html
+<li><a href="#new-section">New Section</a></li>
+```
+
+## Mobile Navigation
+
+The mobile navigation toggle appears on screens smaller than XL breakpoint (< 1200px).
+
+### Mobile Toggle Icon
+
+```html
+<i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+```
+
+The `d-xl-none` class hides the toggle on large screens.
+
+### JavaScript Implementation
+
+The mobile navigation is controlled by JavaScript in `assets/js/main.js`:
+
+```javascript main.js
+/**
+ * Mobile nav toggle
+ */
+const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
+
+function mobileNavToogle() {
+  document.querySelector('body').classList.toggle('mobile-nav-active');
+  mobileNavToggleBtn.classList.toggle('bi-list');
+  mobileNavToggleBtn.classList.toggle('bi-x');
+}
+mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
+
+/**
+ * Hide mobile nav on same-page/hash links
+ */
+document.querySelectorAll('#navmenu a').forEach(navmenu => {
+  navmenu.addEventListener('click', () => {
+    if (document.querySelector('.mobile-nav-active')) {
+      mobileNavToogle();
+    }
+  });
+});
+```
+
+### Mobile Navigation Behavior
+
+<Steps>
+  <Step title="Toggle Menu">
+    Clicking the hamburger icon adds `mobile-nav-active` class to the body and changes icon from `bi-list` to `bi-x`
+  </Step>
+  <Step title="Auto-Close">
+    Clicking any menu link automatically closes the mobile menu
+  </Step>
+  <Step title="Smooth Scroll">
+    Navigation maintains smooth scrolling behavior on mobile devices
+  </Step>
+</Steps>
+
+## CTA Button
+
+The "Reserva una mesa" (Book a Table) button is a prominent call-to-action that links to the reservation form.
+
+```html
+<a class="btn-getstarted" href="index.html#book-a-table">Reserva una mesa</a>
+```
+
+### Customizing the CTA
+
+<Tabs>
+  <Tab title="Change Text">
+    ```html
+    <a class="btn-getstarted" href="index.html#book-a-table">Your Custom Text</a>
+    ```
+  </Tab>
+  <Tab title="Change Link">
+    ```html
+    <a class="btn-getstarted" href="#contact">Contact Us</a>
+    ```
+  </Tab>
+  <Tab title="External Link">
+    ```html
+    <a class="btn-getstarted" href="https://reservations.example.com" target="_blank">Book Now</a>
+    ```
+  </Tab>
+</Tabs>
+
+## Sticky Header Behavior
+
+The header remains sticky at the top of the viewport as users scroll.
+
+### CSS Classes
+
+- `sticky-top` - Makes the header stick to the top
+- `d-flex align-items-center` - Flexbox alignment
+- `header` - Custom styling class
+
+### Scroll Detection
+
+The JavaScript adds a `scrolled` class to the body when scrolling past 100px:
+
+```javascript main.js
+/**
+ * Apply .scrolled class to the body as the page is scrolled down
+ */
+function toggleScrolled() {
+  const selectBody = document.querySelector('body');
+  const selectHeader = document.querySelector('#header');
+  if (!selectHeader.classList.contains('scroll-up-sticky') && 
+      !selectHeader.classList.contains('sticky-top') && 
+      !selectHeader.classList.contains('fixed-top')) return;
+  window.scrollY > 100 ? selectBody.classList.add('scrolled') : selectBody.classList.remove('scrolled');
+}
+
+document.addEventListener('scroll', toggleScrolled);
+window.addEventListener('load', toggleScrolled);
+```
+
+## Dropdown Navigation (Optional)
+
+The template includes commented code for dropdown menus. To enable dropdowns:
+
+```html
+<li class="dropdown">
+  <a href="#">
+    <span>Menú desplegable</span> 
+    <i class="bi bi-chevron-down toggle-dropdown"></i>
+  </a>
+  <ul>
+    <li><a href="#">Dropdown 1</a></li>
+    <li><a href="#">Dropdown 2</a></li>
+    <li><a href="#">Dropdown 3</a></li>
+  </ul>
+</li>
+```
+
+### Nested Dropdowns
+
+```html
+<li class="dropdown">
+  <a href="#">
+    <span>Deep Dropdown</span> 
+    <i class="bi bi-chevron-down toggle-dropdown"></i>
+  </a>
+  <ul>
+    <li><a href="#">Deep Dropdown 1</a></li>
+    <li><a href="#">Deep Dropdown 2</a></li>
+  </ul>
+</li>
+```
+
+## Styling and Customization
+
+The navigation styling is defined in `assets/css/main.css`. Key customization points:
+
+### Colors
+
+Modify the header background and text colors in your CSS:
+
+```css
+.header {
+  background-color: #your-color;
+}
+
+.navmenu a {
+  color: #your-text-color;
+}
+
+.navmenu a:hover,
+.navmenu a.active {
+  color: #your-hover-color;
+}
+```
+
+### Button Styling
+
+```css
+.btn-getstarted {
+  background-color: #your-button-color;
+  color: #your-button-text;
+  padding: 8px 25px;
+  border-radius: 50px;
+}
+```
+
+## Bootstrap Icons
+
+The navigation uses Bootstrap Icons for the mobile toggle:
+
+- `bi-list` - Hamburger menu icon
+- `bi-x` - Close icon
+- `bi-chevron-down` - Dropdown arrow (if enabled)
+
+Make sure Bootstrap Icons CSS is loaded:
+
+```html
+<link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+```
+
+## Accessibility
+
+<AccordionGroup>
+  <Accordion title="Keyboard Navigation">
+    All navigation links are keyboard accessible using Tab and Enter keys.
+  </Accordion>
+  <Accordion title="ARIA Labels">
+    Consider adding ARIA labels for better screen reader support:
+    ```html
+    <nav id="navmenu" class="navmenu" aria-label="Main navigation">
+    ```
+  </Accordion>
+  <Accordion title="Focus States">
+    Ensure visible focus states are maintained in your CSS for keyboard users.
+  </Accordion>
+</AccordionGroup>
+
+## Common Issues
+
+<Warning>
+  **Mobile Menu Not Working**: Ensure `assets/js/main.js` is loaded after the HTML and that Bootstrap Icons CSS is included.
+</Warning>
+
+<Warning>
+  **Smooth Scrolling Issues**: Check that section IDs match the href values exactly (case-sensitive).
+</Warning>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Sections" icon="layer-group" href="/components/sections">
+    Learn about major page sections
+  </Card>
+  <Card title="Forms" icon="envelope" href="/components/forms">
+    Implement contact and booking forms
+  </Card>
+</CardGroup>

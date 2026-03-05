@@ -1,0 +1,300 @@
+---
+title: 'Styling & Themes'
+description: 'Customize colors, fonts, and visual appearance of your restaurant website'
+---
+
+# Styling & Theme Customization
+
+BaresEficientes uses a comprehensive CSS variable system that makes customization simple and consistent. All visual styling is controlled through CSS custom properties defined in `assets/css/main.css`.
+
+## CSS Variable System
+
+The template uses CSS variables (custom properties) for all colors, fonts, and key design elements. This allows you to change the entire look of your site by modifying a few values.
+
+### Location
+
+All CSS variables are defined in:
+```
+assets/css/main.css
+Lines 14-38
+```
+
+## Font Customization
+
+The template uses three font families for different purposes:
+
+<CodeGroup>
+```css main.css (Lines 14-18)
+:root {
+  --default-font: "Roboto",  system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --heading-font: "Amatic SC",  sans-serif;
+  --nav-font: "Inter",  sans-serif;
+}
+```
+</CodeGroup>
+
+### Font Variables Explained
+
+| Variable | Purpose | Default Value |
+|----------|---------|---------------|
+| `--default-font` | Body text and general content | Roboto with system fallbacks |
+| `--heading-font` | Page headings (h1-h6) | Amatic SC (decorative) |
+| `--nav-font` | Navigation menu items | Inter |
+
+<Tip>
+To use a custom font:
+1. Import your font in the `<head>` section of `index.html` (lines 24-27)
+2. Update the corresponding CSS variable in `main.css`
+3. Keep the fallback fonts for better compatibility
+</Tip>
+
+## Color Customization
+
+### Global Color Variables
+
+The main color scheme is defined using six primary color variables:
+
+<CodeGroup>
+```css Global Colors (Lines 21-28)
+:root { 
+  --background-color: #ffffff;
+  --default-color: #212529;
+  --heading-color: #37373f;
+  --accent-color: #ce1212;
+  --surface-color: #ffffff;
+  --contrast-color: #ffffff;
+}
+```
+</CodeGroup>
+
+### Color Variable Reference
+
+<Tabs>
+  <Tab title="Accent Color">
+    **Primary Brand Color**: `#ce1212` (Red)
+    
+    Used for:
+    - Buttons and CTAs
+    - Links and hover states
+    - Active navigation items
+    - Section highlights
+    - Icons and accents
+    
+    ```css
+    --accent-color: #ce1212;
+    ```
+    
+    <Tip>
+    Change this single value to rebrand your entire site! This is the most impactful customization you can make.
+    </Tip>
+  </Tab>
+  
+  <Tab title="Background Colors">
+    **Background Color**: `#ffffff` (White)
+    ```css
+    --background-color: #ffffff;
+    ```
+    
+    **Surface Color**: `#ffffff` (White)
+    ```css
+    --surface-color: #ffffff;
+    ```
+    
+    Surface color is used for boxed elements like cards and panels that need visual separation from the global background.
+  </Tab>
+  
+  <Tab title="Text Colors">
+    **Default Text**: `#212529` (Dark Gray)
+    ```css
+    --default-color: #212529;
+    ```
+    
+    **Heading Text**: `#37373f` (Darker Gray)
+    ```css
+    --heading-color: #37373f;
+    ```
+    
+    **Contrast Text**: `#ffffff` (White)
+    ```css
+    --contrast-color: #ffffff;
+    ```
+    Used for text on colored backgrounds (buttons, dark sections).
+  </Tab>
+</Tabs>
+
+### Navigation Color Variables
+
+The navigation menu has its own dedicated color system for fine-tuned control:
+
+```css Nav Menu Colors (Lines 31-38)
+:root {
+  --nav-color: #7f7f90;
+  --nav-hover-color: #ce1212;
+  --nav-mobile-background-color: #ffffff;
+  --nav-dropdown-background-color: #ffffff;
+  --nav-dropdown-color: #7f7f90;
+  --nav-dropdown-hover-color: #ce1212;
+}
+```
+
+| Variable | Purpose | Default |
+|----------|---------|----------|
+| `--nav-color` | Default navigation link color | `#7f7f90` |
+| `--nav-hover-color` | Active/hover state for nav links | `#ce1212` |
+| `--nav-mobile-background-color` | Mobile menu background | `#ffffff` |
+| `--nav-dropdown-background-color` | Dropdown menu background | `#ffffff` |
+| `--nav-dropdown-color` | Dropdown link color | `#7f7f90` |
+| `--nav-dropdown-hover-color` | Dropdown hover color | `#ce1212` |
+
+## Background Presets
+
+The template includes two pre-built background color schemes that can be applied to any section:
+
+<CodeGroup>
+```css Light Background (Lines 42-45)
+.light-background {
+  --background-color: #f2f2f2;
+  --surface-color: #ffffff;
+}
+```
+
+```css Dark Background (Lines 47-53)
+.dark-background {
+  --background-color: #1f1f24;
+  --default-color: #ffffff;
+  --heading-color: #ffffff;
+  --surface-color: #37373f;
+  --contrast-color: #ffffff;
+}
+```
+</CodeGroup>
+
+### Using Background Presets
+
+Apply these classes to any `<section>` element in `index.html`:
+
+<Tabs>
+  <Tab title="Light Background">
+    ```html
+    <section class="hero section light-background">
+      <!-- Section content -->
+    </section>
+    ```
+    
+    Creates a subtle off-white background (`#f2f2f2`) with white surface elements.
+  </Tab>
+  
+  <Tab title="Dark Background">
+    ```html
+    <section class="stats section dark-background">
+      <!-- Section content -->
+    </section>
+    ```
+    
+    Creates a dark themed section with white text. Perfect for stats, testimonials, or emphasis sections.
+  </Tab>
+</Tabs>
+
+<Warning>
+When using `.dark-background`, ensure your images and content have appropriate contrast. The template automatically adjusts text colors.
+</Warning>
+
+## Quick Customization Examples
+
+### Example 1: Change Brand Color to Blue
+
+```css main.css
+:root { 
+  --accent-color: #007bff;  /* Changed from #ce1212 */
+  --nav-hover-color: #007bff;
+  --nav-dropdown-hover-color: #007bff;
+}
+```
+
+This changes all buttons, links, and highlights throughout the site to blue.
+
+### Example 2: Use Dark Theme by Default
+
+```css main.css
+:root { 
+  --background-color: #1f1f24;  /* Dark background */
+  --default-color: #ffffff;      /* White text */
+  --heading-color: #ffffff;      /* White headings */
+  --surface-color: #37373f;      /* Dark gray cards */
+}
+```
+
+### Example 3: Custom Font Stack
+
+```css main.css
+:root {
+  --default-font: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+  --heading-font: "Playfair Display", Georgia, serif;
+  --nav-font: "Open Sans", Helvetica, Arial, sans-serif;
+}
+```
+
+<Warning>
+Remember to load custom fonts in `index.html` before using them:
+```html
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+```
+</Warning>
+
+## Bootstrap Theme Integration
+
+BaresEficientes is built on Bootstrap 5.3.3. The CSS variables work seamlessly with Bootstrap components.
+
+### Bootstrap CSS Location
+```
+assets/vendor/bootstrap/css/bootstrap.min.css
+```
+
+<Tip>
+You can customize Bootstrap itself by:
+1. Using [Bootstrap's CSS variable API](https://getbootstrap.com/docs/5.3/customize/css-variables/)
+2. Overriding specific Bootstrap classes in `main.css`
+3. Building a custom Bootstrap theme with Sass (advanced)
+</Tip>
+
+## Advanced Styling
+
+### CSS Variable Composition
+
+Many styles use `color-mix()` to create variations of the accent color:
+
+```css Example from main.css (Line 76)
+a:hover {
+  color: color-mix(in srgb, var(--accent-color), transparent 25%);
+  text-decoration: none;
+}
+```
+
+This creates a lighter version of the accent color for hover states.
+
+### Section-Specific Customization
+
+Each major section has its own CSS block in `main.css`:
+
+- **Hero Section**: Lines 799-894
+- **Menu Section**: Lines 1089-1252
+- **Testimonials**: Lines 1256-1333
+- **Events**: Lines 1336-1403
+- **Chefs/Team**: Lines 1406-1499
+- **Contact**: Lines 1620-1716
+
+<Tip>
+Use your browser's DevTools to inspect elements and see which CSS variables affect specific components. You can test changes live before editing the files.
+</Tip>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Content Updates" icon="pen" href="/customization/content">
+    Learn how to update text, images, and menu items
+  </Card>
+  
+  <Card title="Configuration" icon="gear" href="/customization/configuration">
+    Set up forms, maps, and integrations
+  </Card>
+</CardGroup>

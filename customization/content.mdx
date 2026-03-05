@@ -1,0 +1,456 @@
+---
+title: 'Content Management'
+description: 'Update text, images, menu items, team profiles, and testimonials'
+---
+
+# Content Customization
+
+All content in BaresEficientes is stored in `index.html`. This guide shows you how to update every type of content on your site.
+
+## File Location
+
+```
+index.html
+```
+
+The entire website is a single-page application. All sections are contained in this file.
+
+## Hero Section
+
+The hero section is the first thing visitors see.
+
+### Location: Lines 96-114
+
+<CodeGroup>
+```html Current Hero Content
+<section id="hero" class="hero section light-background">
+  <div class="container">
+    <div class="row gy-4 justify-content-center justify-content-lg-between">
+      <div class="col-lg-5 order-2 order-lg-1 d-flex flex-column justify-content-center">
+        <h1 data-aos="fade-up">"Bebidas Especiales"<br>Cada cliente merece una bebida especial</h1>
+        <p data-aos="fade-up" data-aos-delay="100">Desde cócteles artesanales hasta mezclas exclusivas, cada sorbo está diseñado para sorprenderte.</p>
+        <div class="d-flex" data-aos="fade-up" data-aos-delay="200">
+          <a href="#book-a-table" class="btn-get-started">Reserva aqui</a>
+          <a href="https://www.youtube.com/watch?v=0kRFuvdR3Xw" class="glightbox btn-watch-video d-flex align-items-center">
+            <i class="bi bi-play-circle"></i><span>Conoce nuestros espacios</span>
+          </a>
+        </div>
+      </div>
+      <div class="col-lg-5 order-1 order-lg-2 hero-img" data-aos="zoom-out">
+        <img src="assets/img/hero-img1.jpg" class="img-fluid animated" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+```
+</CodeGroup>
+
+### What to Update
+
+<Tabs>
+  <Tab title="Headline">
+    Update the main headline:
+    ```html
+    <h1 data-aos="fade-up">"YOUR HEADLINE HERE"<br>Your subheadline</h1>
+    ```
+  </Tab>
+  
+  <Tab title="Description">
+    Change the hero description:
+    ```html
+    <p data-aos="fade-up" data-aos-delay="100">Your compelling description text here.</p>
+    ```
+  </Tab>
+  
+  <Tab title="Hero Image">
+    Replace the hero image:
+    ```html
+    <img src="assets/img/hero-img1.jpg" class="img-fluid animated" alt="Restaurant interior">
+    ```
+    
+    Upload your new image to `assets/img/` and update the `src` attribute.
+  </Tab>
+  
+  <Tab title="Video Link">
+    Update the video tour link:
+    ```html
+    <a href="https://www.youtube.com/watch?v=YOUR_VIDEO_ID" class="glightbox btn-watch-video">
+    ```
+  </Tab>
+</Tabs>
+
+## About Section
+
+Showcase your restaurant's story and unique qualities.
+
+### Location: Lines 117-159
+
+<CodeGroup>
+```html About Section Example
+<section id="about" class="about section">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Nosotros<br></h2>
+    <p><span>Conoce mas</span> <span class="description-title">De nosotros</span></p>
+  </div>
+  
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
+        <img src="assets/img/about2.jpg" class="img-fluid mb-4" alt="">
+        <div class="book-a-table">
+          <h3>Reservar una mesa</h3>
+          <p>+57 3105281302</p>
+        </div>
+      </div>
+      <div class="col-lg-5" data-aos="fade-up" data-aos-delay="250">
+        <div class="content ps-0 ps-lg-5">
+          <p class="fst-italic">
+            Nuestro equipo de expertos en mixología trabaja constantemente en nuevas recetas...
+          </p>
+          <ul>
+            <li><i class="bi bi-check-circle-fill"></i> <span>Respetamos las raíces de la coctelería tradicional...</span></li>
+            <li><i class="bi bi-check-circle-fill"></i> <span>Ya sea que vengas solo, con amigos...</span></li>
+            <li><i class="bi bi-check-circle-fill"></i> <span>Ofrecemos una experiencia que combina buen servicio...</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+```
+</CodeGroup>
+
+### Update Instructions
+
+1. **Section title** (Line 121): Update "Nosotros" and "De nosotros"
+2. **About image** (Line 129): Replace `about2.jpg` with your image
+3. **Phone number** (Line 132): Update reservation phone
+4. **Description text** (Lines 137-146): Replace with your restaurant's story
+5. **Feature list** (Lines 141-143): Update the three key features
+6. **Video link** (Line 151): Update the about video URL
+
+## Menu Items
+
+The menu section displays your food and drink offerings.
+
+### Location: Lines 260-600 (approximate)
+
+<CodeGroup>
+```html Menu Item Structure
+<div class="col-lg-4 menu-item">
+  <a href="assets/img/menu/menu-item-1.png" class="glightbox">
+    <img src="assets/img/menu/menu-item-1.png" class="menu-img img-fluid" alt="">
+  </a>
+  <h4>Margarita Clásica</h4>
+  <p class="ingredients">
+    Tequila, Triple sec, Jugo de limón, Sal
+  </p>
+  <p class="price">
+    $18.000
+  </p>
+</div>
+```
+</CodeGroup>
+
+### Adding a New Menu Item
+
+<Steps>
+  <Step title="Prepare the Image">
+    1. Upload your menu item photo to `assets/img/menu/`
+    2. Recommended size: 800x800px
+    3. Format: JPG or PNG
+  </Step>
+  
+  <Step title="Copy Menu Item Template">
+    Copy an existing menu item `<div>` block and paste it where you want the new item.
+  </Step>
+  
+  <Step title="Update Content">
+    ```html
+    <div class="col-lg-4 menu-item">
+      <a href="assets/img/menu/your-new-item.png" class="glightbox">
+        <img src="assets/img/menu/your-new-item.png" class="menu-img img-fluid" alt="">
+      </a>
+      <h4>Your Dish Name</h4>
+      <p class="ingredients">
+        Ingredient 1, Ingredient 2, Ingredient 3
+      </p>
+      <p class="price">
+        $XX.XXX
+      </p>
+    </div>
+    ```
+  </Step>
+  
+  <Step title="Choose the Correct Tab">
+    Place your item in the appropriate menu category:
+    - `#menu-starters` - Cocktails (Line 300)
+    - `#menu-breakfast` - Breakfast (Line ~350)
+    - `#menu-lunch` - Lunch (Line ~450)
+    - `#menu-dinner` - Dinner (Line ~550)
+  </Step>
+</Steps>
+
+<Tip>
+The menu uses a 3-column grid on desktop (`col-lg-4`). Every 3 items will create a new row automatically.
+</Tip>
+
+## Team/Staff Profiles
+
+Showcase your bartenders, chefs, and staff.
+
+### Location: Lines 848-920
+
+<CodeGroup>
+```html Team Member Example
+<div class="col-lg-4 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
+  <div class="team-member">
+    <div class="member-img">
+      <img src="assets/img/chefs/bartender_1.jpg" class="img-fluid" alt="">
+      <div class="social">
+        <a href=""><i class="bi bi-twitter"></i></a>
+        <a href=""><i class="bi bi-facebook"></i></a>
+        <a href=""><i class="bi bi-instagram"></i></a>
+        <a href=""><i class="bi bi-linkedin"></i></a>
+      </div>
+    </div>
+    <div class="member-info">
+      <h4>Alejandro Torres</h4>
+      <span>Barman</span>
+      <p>6 años de experiencia en bares de alta gama, con especialización en mixología contemporánea y cócteles de autor</p>
+    </div>
+  </div>
+</div>
+```
+</CodeGroup>
+
+### Customizing Team Members
+
+<Tabs>
+  <Tab title="Photo">
+    Upload staff photos to `assets/img/chefs/` and update:
+    ```html
+    <img src="assets/img/chefs/bartender_1.jpg" class="img-fluid" alt="">
+    ```
+    
+    **Recommended**: Square photos (500x500px) with neutral background
+  </Tab>
+  
+  <Tab title="Name & Title">
+    ```html
+    <h4>Staff Name</h4>
+    <span>Job Title</span>
+    ```
+  </Tab>
+  
+  <Tab title="Bio">
+    ```html
+    <p>Brief bio or description of expertise and experience</p>
+    ```
+  </Tab>
+  
+  <Tab title="Social Links">
+    ```html
+    <div class="social">
+      <a href="https://twitter.com/username"><i class="bi bi-twitter"></i></a>
+      <a href="https://facebook.com/username"><i class="bi bi-facebook"></i></a>
+      <a href="https://instagram.com/username"><i class="bi bi-instagram"></i></a>
+      <a href="https://linkedin.com/in/username"><i class="bi bi-linkedin"></i></a>
+    </div>
+    ```
+    
+    <Warning>
+    Leave `href=""` empty if you don't want to link that social network.
+    </Warning>
+  </Tab>
+</Tabs>
+
+## Testimonials
+
+Display customer reviews and feedback.
+
+### Location: Lines 680-773
+
+<CodeGroup>
+```html Testimonial Example
+<div class="swiper-slide">
+  <div class="testimonial-item">
+    <div class="row gy-4 justify-content-center">
+      <div class="col-lg-6">
+        <div class="testimonial-content">
+          <p>
+            <i class="bi bi-quote quote-icon-left"></i>
+            <span>"El ambiente es inmejorable, y la atención de los bartenders es excelente. Te hacen sentir en casa y siempre tienen una recomendación perfecta según tu gusto. ¡Recomiendo el Gin Tonic!"</span>
+            <i class="bi bi-quote quote-icon-right"></i>
+          </p>
+          <h3>Sara Apalencia</h3>
+          <h4>Diseñadora y cliente desde los primeros dias</h4>
+          <div class="stars">
+            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-2 text-center">
+        <img src="assets/img/testimonials/testimonials-2.jpg" class="img-fluid testimonial-img" alt="">
+      </div>
+    </div>
+  </div>
+</div>
+```
+</CodeGroup>
+
+### Adding Testimonials
+
+1. **Quote**: Update the `<span>` text inside the quote icons
+2. **Customer name**: Change the `<h3>` tag
+3. **Customer title**: Update the `<h4>` tag  
+4. **Star rating**: Add or remove `<i class="bi bi-star-fill"></i>` icons
+5. **Photo**: Replace image in `assets/img/testimonials/`
+
+<Tip>
+Testimonials use Swiper carousel. They'll automatically slide through all testimonials you add.
+</Tip>
+
+## Image Management
+
+### Image Directory Structure
+
+```
+assets/img/
+├── hero-img1.jpg          # Hero section image
+├── about2.jpg             # About section images
+├── about_22.jpg
+├── stats-bg2.jpg          # Statistics background
+├── menu/                  # Menu item photos
+│   ├── menu-item-1.png
+│   ├── menu-item-2.png
+│   └── ...
+├── chefs/                 # Staff photos
+│   ├── bartender_1.jpg
+│   ├── bartender_2.jpg
+│   └── bartender_3.jpg
+├── testimonials/          # Customer photos
+│   ├── testimonials-1.jpg
+│   ├── testimonials-2.jpg
+│   └── ...
+└── gallery/               # Gallery images
+    ├── gallery-1.jpg
+    └── ...
+```
+
+### Image Optimization Tips
+
+<Warning>
+Large images slow down your website. Always optimize before uploading!
+</Warning>
+
+<Steps>
+  <Step title="Resize Images">
+    - Hero images: 1920x1080px (landscape)
+    - Menu items: 800x800px (square)
+    - Team photos: 500x500px (square)
+    - Gallery: 1200x800px (landscape)
+  </Step>
+  
+  <Step title="Compress">
+    Use tools like:
+    - [TinyPNG](https://tinypng.com) for PNG files
+    - [JPEGmini](https://www.jpegmini.com) for JPG files
+    - Photoshop "Export for Web" feature
+  </Step>
+  
+  <Step title="Use Correct Format">
+    - **JPG**: Photos and complex images
+    - **PNG**: Logos and images requiring transparency
+    - **WebP**: Modern format (requires fallback for older browsers)
+  </Step>
+</Steps>
+
+## Contact Information
+
+Update your contact details throughout the site.
+
+### Footer Contact (Lines 1138-1181)
+
+```html
+<div class="col-lg-3 col-md-6 d-flex">
+  <i class="bi bi-geo-alt icon"></i>
+  <div class="address">
+    <h4>Dirección</h4>
+    <p>Calle 140# 11-45 </p>
+    <p>Torre HHC, Bogotá</p>
+  </div>
+</div>
+
+<div class="col-lg-3 col-md-6 d-flex">
+  <i class="bi bi-telephone icon"></i>
+  <div>
+    <h4>Contacto</h4>
+    <p>
+      <strong>Celular:</strong> <span>+57 3105281302</span><br>
+      <strong>Email:</strong> <span>ja49728@gmail.com</span><br>
+    </p>
+  </div>
+</div>
+
+<div class="col-lg-3 col-md-6 d-flex">
+  <i class="bi bi-clock icon"></i>
+  <div>
+    <h4>Horario</h4>
+    <p>
+      <strong>Martes-Domingo:</strong> <span>11AM - 11PM</span><br>
+      <strong>Lunes</strong>: <span>Cerrado</span>
+    </p>
+  </div>
+</div>
+```
+
+### Social Media Links (Lines 1173-1180)
+
+```html
+<div class="social-links d-flex">
+  <a href="#" class="twitter"><i class="bi bi-twitter"></i></a>
+  <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
+  <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
+  <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
+</div>
+```
+
+Replace `#` with your actual social media URLs.
+
+## Meta Information
+
+Don't forget to update the page metadata for SEO!
+
+### Location: Lines 4-9
+
+```html
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>BaresEficientes</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+</head>
+```
+
+**Update these:**
+- `<title>`: Your restaurant name
+- `description` meta tag: Brief description for search engines
+- `keywords` meta tag: Relevant keywords (restaurant, bar, cocktails, your city, etc.)
+
+<Tip>
+Good SEO descriptions are 150-160 characters and include your location and main offerings.
+</Tip>
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Styling" icon="palette" href="/customization/styling">
+    Customize colors, fonts, and visual design
+  </Card>
+  
+  <Card title="Configuration" icon="gear" href="/customization/configuration">
+    Set up email forms, maps, and tracking
+  </Card>
+</CardGroup>

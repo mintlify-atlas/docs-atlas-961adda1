@@ -1,0 +1,238 @@
+---
+title: Introduction
+description: Overview of the BaresEficientes restaurant and bar website template
+---
+
+## What is BaresEficientes?
+
+BaresEficientes is a modern, fully responsive restaurant and bar website template designed specifically for cocktail bars, restaurants, and hospitality businesses. Built with clean code and best practices, this template provides a complete digital presence solution featuring a cocktail menu, table reservations, event management, gallery, testimonials, and contact functionality.
+
+The template is designed to help bar and restaurant owners establish an elegant online presence with minimal technical knowledge while providing developers with a clean, maintainable codebase.
+
+## Key Features
+
+### Interactive Cocktail Menu
+
+The template includes a dynamic tabbed menu system that showcases your cocktails and food offerings with images, descriptions, and pricing:
+
+```html
+<div class="col-lg-4 menu-item">
+  <a href="assets/img/menu/menu-item-11.png" class="glightbox">
+    <img src="assets/img/menu/menu-item-11.png" class="menu-img img-fluid" alt="">
+  </a>
+  <h3>_</h3>
+  <h4>CAIPIRINHA</h4>
+  <p class="ingredients">
+    Cachaça, lima y azúcar.
+  </p>
+  <p class="price">
+    $20.000
+  </p>
+</div>
+```
+
+Features include:
+- **Tabbed navigation** for different menu categories (Cocktails, Breakfast, Lunch, Dinner)
+- **Lightbox image viewing** using GLightbox for detailed menu item photos
+- **Ingredient listings** and pricing display
+- **Responsive grid layout** that adapts to all screen sizes
+
+### Table Reservation System
+
+Built-in reservation form with PHP backend processing:
+
+```html
+<form action="forms/book-a-table.php" method="post" role="form" class="php-email-form">
+  <div class="row gy-4">
+    <div class="col-lg-4 col-md-6">
+      <input type="text" name="name" class="form-control" id="name" placeholder="Nombre" required="">
+    </div>
+    <div class="col-lg-4 col-md-6">
+      <input type="email" class="form-control" name="email" id="email" placeholder="Email" required="">
+    </div>
+    <div class="col-lg-4 col-md-6">
+      <input type="text" class="form-control" name="phone" id="phone" placeholder="Celular" required="">
+    </div>
+    <div class="col-lg-4 col-md-6">
+      <input type="date" name="date" class="form-control" id="date" placeholder="Fecha" required="">
+    </div>
+    <div class="col-lg-4 col-md-6">
+      <input type="time" class="form-control" name="time" id="time" placeholder="Hora de reserva" required="">
+    </div>
+    <div class="col-lg-4 col-md-6">
+      <input type="number" class="form-control" name="people" id="people" placeholder="Numero de Personas" required="">
+    </div>
+  </div>
+  <button type="submit">Reserva una mesa</button>
+</form>
+```
+
+### Events Section
+
+Showcase special events and themed nights with pricing using a Swiper carousel:
+
+```html
+<div class="swiper-slide event-item d-flex flex-column justify-content-end" 
+     style="background-image: url(assets/img/caption_1.jpg)">
+  <h3>Cata de Cócteles Artesanales</h3>
+  <div class="price align-self-start">$40,000</div>
+  <p class="description">
+    Sesión de degustación de cócteles exclusivos del bar, guiada por el bartender
+  </p>
+</div>
+```
+
+### Photo Gallery
+
+Interactive image gallery with Swiper slider and lightbox functionality for showcasing your venue, cocktails, and atmosphere.
+
+### Customer Testimonials
+
+Display customer reviews and ratings in an attractive carousel format with photos, names, and star ratings.
+
+### Contact Section
+
+Includes:
+- Embedded Google Maps integration
+- Contact information display (address, phone, email, hours)
+- Contact form with PHP email processing
+- Social media links
+
+## Technology Stack
+
+BaresEficientes is built with modern web technologies for optimal performance and compatibility:
+
+### Frontend Framework
+- **Bootstrap 5.3.3** - Responsive grid system and components
+- **HTML5** - Semantic markup
+- **CSS3** - Custom styling with CSS variables for easy theming
+
+### JavaScript Libraries
+- **AOS (Animate On Scroll)** - Scroll animations
+- **GLightbox** - Lightbox for images and videos
+- **Swiper** - Touch-enabled sliders
+- **PureCounter** - Animated statistics counters
+- **Bootstrap Icons** - Icon set
+
+### Backend
+- **PHP** - Form processing and email functionality
+- **PHP Email Form** library for secure email handling
+
+### Fonts
+- **Roboto** - Default body text
+- **Amatic SC** - Headings and titles
+- **Inter** - Navigation menu
+
+## Architecture Overview
+
+The template follows a clean, modular architecture:
+
+```
+BaresEficientes/
+├── index.html              # Main HTML file with all sections
+├── assets/
+│   ├── css/
+│   │   ├── main.css       # Primary styles
+│   │   └── paleta_colores.css
+│   ├── js/
+│   │   └── main.js        # Custom JavaScript
+│   ├── img/               # Images and photos
+│   └── vendor/            # Third-party libraries
+│       ├── bootstrap/
+│       ├── aos/
+│       ├── glightbox/
+│       ├── swiper/
+│       ├── purecounter/
+│       └── php-email-form/
+└── forms/                 # PHP form handlers
+    ├── book-a-table.php
+    └── contact.php
+```
+
+### Single-Page Application Design
+
+The website uses a single-page design with smooth scrolling between sections. The main JavaScript file handles navigation and interactions:
+
+```javascript
+/**
+ * Navmenu Scrollspy
+ */
+let navmenulinks = document.querySelectorAll('.navmenu a');
+
+function navmenuScrollspy() {
+  navmenulinks.forEach(navmenulink => {
+    if (!navmenulink.hash) return;
+    let section = document.querySelector(navmenulink.hash);
+    if (!section) return;
+    let position = window.scrollY + 200;
+    if (position >= section.offsetTop && position <= (section.offsetTop + section.offsetHeight)) {
+      document.querySelectorAll('.navmenu a.active').forEach(link => link.classList.remove('active'));
+      navmenulink.classList.add('active');
+    } else {
+      navmenulink.classList.remove('active');
+    }
+  })
+}
+window.addEventListener('load', navmenuScrollspy);
+document.addEventListener('scroll', navmenuScrollspy);
+```
+
+### CSS Custom Properties
+
+The template uses CSS variables for easy theming and customization:
+
+```css
+:root {
+  --default-font: "Roboto", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --heading-font: "Amatic SC", sans-serif;
+  --nav-font: "Inter", sans-serif;
+  
+  --background-color: #ffffff;
+  --default-color: #212529;
+  --heading-color: #37373f;
+  --accent-color: #ce1212;
+  --surface-color: #ffffff;
+  --contrast-color: #ffffff;
+}
+```
+
+<Note>
+The accent color (`#ce1212` - a vibrant red) can be easily changed throughout the entire site by modifying a single CSS variable.
+</Note>
+
+## Mobile-First Responsive Design
+
+The template is fully responsive with a mobile navigation toggle:
+
+```javascript
+const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
+
+function mobileNavToogle() {
+  document.querySelector('body').classList.toggle('mobile-nav-active');
+  mobileNavToggleBtn.classList.toggle('bi-list');
+  mobileNavToggleBtn.classList.toggle('bi-x');
+}
+mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
+```
+
+## Browser Compatibility
+
+BaresEficientes works across all modern browsers:
+- Chrome/Edge (latest)
+- Firefox (latest)
+- Safari (latest)
+- Mobile browsers (iOS Safari, Chrome Mobile)
+
+## Use Cases
+
+This template is perfect for:
+- Cocktail bars and lounges
+- Restaurants with bar services
+- Wine bars and tapas restaurants
+- Event venues with food and beverage
+- Hotel bars and rooftop lounges
+- Gastro pubs and craft beer bars
+
+## Next Steps
+
+Ready to get started? Head over to the [Getting Started](/getting-started) guide to learn how to install and configure BaresEficientes for your business.
