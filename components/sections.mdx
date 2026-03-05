@@ -369,6 +369,80 @@ Swiper settings are defined in a JSON script tag:
 </div>
 ```
 
+## Chefs/Team Section
+
+The team section showcases bartenders, mixologists, and chefs with photos and social media links.
+
+```html index.html (Lines 849-922)
+<section id="chefs" class="chefs section">
+  <!-- Section Title -->
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Nuestros Profesionales</h2>
+    <p><span>Nuestros</span> <span class="description-title">Profesionales<br></span></p>
+  </div>
+
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="100">
+        <div class="team-member">
+          <div class="member-img">
+            <img src="assets/img/chefs/bartender_1.jpg" class="img-fluid" alt="">
+            <div class="social">
+              <a href=""><i class="bi bi-twitter"></i></a>
+              <a href=""><i class="bi bi-facebook"></i></a>
+              <a href=""><i class="bi bi-instagram"></i></a>
+              <a href=""><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+          <div class="member-info">
+            <h4>Alejandro Torres</h4>
+            <span>Barman</span>
+            <p>6 años de experiencia en bares de alta gama, con especialización en mixología contemporánea y cócteles de autor</p>
+          </div>
+        </div>
+      </div><!-- End Team Member -->
+      
+      <!-- Additional team members... -->
+    </div>
+  </div>
+</section>
+```
+
+### Team Member Card Structure
+
+<Tabs>
+  <Tab title="Image Container">
+    - `.member-img` wrapper with hover effect
+    - Team member photo (`.img-fluid` for responsive sizing)
+    - `.social` overlay with social media icons
+    - Icons appear on hover
+  </Tab>
+  <Tab title="Member Info">
+    - `<h4>` for name
+    - `<span>` for role/title
+    - `<p>` for bio/experience description
+  </Tab>
+  <Tab title="Grid Layout">
+    - 3-column grid on desktop (`.col-lg-4`)
+    - Stacks to single column on mobile
+    - Equal height cards with `.d-flex .align-items-stretch`
+  </Tab>
+</Tabs>
+
+### Adding a Team Member
+
+To add a new team member, duplicate one of the existing team member blocks and update:
+
+1. **Image**: Upload to `assets/img/chefs/` and update `src` attribute
+2. **Social Links**: Update href values with actual social media URLs
+3. **Name**: Change the `<h4>` text
+4. **Role**: Update the `<span>` text (e.g., "Bartender", "Chef", "Mixologist")
+5. **Bio**: Modify the `<p>` description
+
+<Tip>
+Use a consistent image aspect ratio (e.g., square 800×800px) for all team photos to maintain visual consistency.
+</Tip>
+
 ## Bootstrap Grid System
 
 All sections use Bootstrap's 12-column grid system.
