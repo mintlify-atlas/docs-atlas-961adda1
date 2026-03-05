@@ -1,0 +1,72 @@
+{
+  "projectType": "frontend",
+  "projectName": "BaresEficientes",
+  "projectDescription": "A restaurant and bar website featuring cocktail menus, table reservations, events, and professional mixologist profiles.",
+  "theme": "almond",
+  "primaryColor": "#ce1212",
+  "lightColor": null,
+  "darkColor": null,
+  "navigation": {
+    "groups": [
+      {
+        "group": "Overview",
+        "pages": [
+          "introduction",
+          "getting-started"
+        ]
+      },
+      {
+        "group": "Features",
+        "pages": [
+          "features/menu-system",
+          "features/reservation-system",
+          "features/events",
+          "features/gallery"
+        ]
+      },
+      {
+        "group": "Components",
+        "pages": [
+          "components/navigation",
+          "components/sections",
+          "components/forms"
+        ]
+      },
+      {
+        "group": "Customization",
+        "pages": [
+          "customization/styling",
+          "customization/content",
+          "customization/configuration"
+        ]
+      },
+      {
+        "group": "Deployment",
+        "pages": [
+          "deployment/setup",
+          "deployment/hosting"
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Cocktail menu with pricing and descriptions",
+    "Table reservation form with PHP backend",
+    "Events showcase with pricing",
+    "Professional staff profiles",
+    "Photo gallery with lightbox",
+    "Customer testimonials carousel",
+    "Contact form and location map",
+    "Responsive Bootstrap-based design"
+  ],
+  "publicApiSurface": [
+    "Book a table form (forms/book-a-table.php)",
+    "Contact form (forms/contact.php)",
+    "Navigation menu sections",
+    "Menu items display",
+    "Events carousel",
+    "Staff profiles display",
+    "Gallery lightbox",
+    "Testimonials slider"
+  ]
+}
